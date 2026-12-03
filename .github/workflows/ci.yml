@@ -42,19 +42,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:storybook
-      - name: Screenshot tests
+      - name: Record missing (or, on request, all) baselines
         env:
           CI: 'true'
           HOME: /root
         run: |
+          # Playwright writes the baselines and reports those tests as failed,
+          # so this pass never fails the job; the next step does the real check.
           if [ "${{ inputs.update_screenshots }}" = "true" ]; then
-            npx playwright test --update-snapshots=all
+            npx playwright test --update-snapshots=all --reporter=dot || true
           else
-            # New stories get their first baseline recorded instead of failing.
-            npx playwright test --update-snapshots=missing
+            npx playwright test --update-snapshots=missing --reporter=dot || true
           fi
       - name: Commit new baselines
-        if: success() && github.event_name != 'push'
+        if: github.event_name != 'push'
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git add tests/__screenshots__/ci
@@ -63,6 +64,11 @@ jobs:
               commit -m "Record screenshot baselines"
             git push
           fi
+      - name: Screenshot tests
+        env:
+          CI: 'true'
+          HOME: /root
+        run: npx playwright test
       - uses: actions/upload-artifact@v4
         if: always()
         with:
