@@ -1,0 +1,79 @@
+@use 'sass:map';
+@use '../mixins' as *;
+@use '../icon-data' as data;
+
+// Swaps the icons Carbon draws inside its own components for the pixel
+// drawings in src/js/icon-data.ts. The original SVG keeps its size and
+// position; its paths are hidden and the pixel drawing is painted with a mask.
+// (Icons you render yourself come from <PixelIcon> or the named exports.)
+
+@mixin swap($name, $color: var(--cds-icon-primary)) {
+  @include px {
+    > * {
+      visibility: hidden;
+    }
+    background-color: $color;
+    -webkit-mask: pixel-svg(map.get(data.$icons, $name)) center / 100% 100% no-repeat;
+    mask: pixel-svg(map.get(data.$icons, $name)) center / 100% 100% no-repeat;
+  }
+}
+
+.cds--list-box__menu-icon > svg {
+  @include swap('chevron-down');
+}
+.cds--list-box--disabled .cds--list-box__menu-icon > svg {
+  @include swap('chevron-down', var(--cds-icon-disabled));
+}
+.cds--select__arrow {
+  @include swap('chevron-down');
+}
+.cds--select--disabled .cds--select__arrow {
+  @include swap('chevron-down', var(--cds-icon-disabled));
+}
+.cds--list-box__menu-item__selected-icon {
+  @include swap('checkmark');
+}
+.cds--search-magnifier-icon {
+  @include swap('search', var(--cds-icon-secondary));
+}
+.cds--search-close > svg {
+  @include swap('close');
+}
+.cds--date-picker__icon {
+  @include swap('calendar');
+}
+.cds--overflow-menu__icon {
+  @include swap('overflow-menu-vertical');
+}
+.cds--modal-close__icon {
+  @include swap('close');
+}
+.cds--list-box__selection > svg {
+  @include swap('close', currentColor);
+}
+
+// Notification status icons, in each kind's support colour.
+$status: (
+  error: 'error-filled',
+  success: 'checkmark-filled',
+  warning: 'warning-filled',
+  warning-alt: 'warning-filled',
+  info: 'information-filled',
+);
+$support: (
+  error: error,
+  success: success,
+  warning: warning,
+  warning-alt: warning,
+  info: info,
+);
+@each $f in (inline-notification, toast-notification, actionable-notification) {
+  @each $kind, $icon in $status {
+    .cds--#{$f}--#{$kind} .cds--#{$f}__icon {
+      @include swap($icon, var(--cds-support-#{map.get($support, $kind)}-inverse));
+    }
+    .cds--#{$f}--low-contrast.cds--#{$f}--#{$kind} .cds--#{$f}__icon {
+      @include swap($icon, var(--cds-support-#{map.get($support, $kind)}));
+    }
+  }
+}

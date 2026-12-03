@@ -33,7 +33,8 @@
     "gallery": "vite -c vite.gallery.config.ts",
     "build:gallery": "vite build -c vite.gallery.config.ts",
     "test:visual": "npm run build:storybook && playwright test",
-    "test:visual:update": "npm run build:storybook && playwright test --update-snapshots"
+    "test:visual:update": "npm run build:storybook && playwright test --update-snapshots",
+    "build:icons": "node scripts/build-icons.mjs"
   },
   "peerDependencies": {
     "@carbon/react": "^1.60.0",

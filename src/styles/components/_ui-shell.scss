@@ -1,0 +1,116 @@
+@use '../mixins' as *;
+
+// UI Shell: Header, HeaderNavigation, HeaderMenu, HeaderGlobalAction,
+// SideNav, HeaderPanel and Switcher.
+
+.cds--header {
+  @include px {
+    border-block-end-width: var(--cdsp-unit);
+  }
+}
+.cds--header__name {
+  @include px {
+    font-family: var(--cdsp-font-heading);
+    font-size-adjust: var(--cdsp-heading-adjust);
+  }
+}
+.cds--header__name--prefix {
+  @include px {
+    font-family: var(--cdsp-font-label);
+  }
+}
+.cds--header__menu-item,
+.cds--header__menu-title {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+// The current page's bar is one unit thicker than Carbon's.
+.cds--header__menu-item--current,
+.cds--header__menu-item[aria-current='page'] {
+  @include px {
+    &::after {
+      border-block-end-width: calc(var(--cdsp-border-width) + var(--cdsp-unit)) !important;
+    }
+  }
+}
+:is(.cds--header__menu-item, .cds--header__action, .cds--header__name, .cds--header__menu-toggle, .cds--side-nav__link,
+  .cds--side-nav__submenu, .cds--switcher__item-link, .cds--header__menu-title) {
+  @include px {
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+      border-color: transparent;
+    }
+  }
+}
+.cds--header__menu {
+  @include px {
+    box-shadow: var(--cdsp-shadow-offset) var(--cdsp-shadow-offset) 0 0 var(--cdsp-shadow-color, var(--cds-shadow));
+  }
+}
+// Active header actions (open panels) get a pixel frame.
+.cds--header__action--active {
+  @include px {
+    border-inline-width: var(--cdsp-unit);
+    border-block-end-width: var(--cdsp-unit);
+  }
+}
+
+// ---------------------------------------------------------------- SideNav
+.cds--side-nav {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+.cds--side-nav__navigation {
+  @include px {
+    box-shadow: inset calc(-1 * var(--cdsp-field-frame)) 0 0 0 var(--cds-border-strong);
+  }
+}
+.cds--side-nav__link,
+.cds--side-nav__submenu {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+// Current link: a wider pixel bar on the leading edge.
+:is(.cds--side-nav__link--current, .cds--side-nav__item--active > .cds--side-nav__link,
+  .cds--side-nav__item--active > .cds--side-nav__submenu, .cds--side-nav__link[aria-current='page']) {
+  @include px {
+    &::before {
+      inline-size: calc(var(--cdsp-border-width) + var(--cdsp-unit)) !important;
+    }
+  }
+}
+.cds--side-nav__link--current .cds--side-nav__link-text,
+.cds--side-nav__link[aria-current='page'] .cds--side-nav__link-text {
+  @include px {
+    font-family: var(--cdsp-font-cta);
+    font-size-adjust: var(--cdsp-cta-adjust);
+  }
+}
+.cds--side-nav__submenu-chevron,
+.cds--header__menu-arrow {
+  @include px {
+    transition-timing-function: steps(2, end) !important;
+  }
+}
+
+// ------------------------------------------------------ Panel and Switcher
+.cds--header-panel {
+  @include px {
+    border-inline-start-width: var(--cdsp-unit);
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+.cds--switcher__item-link--selected {
+  @include px {
+    box-shadow: inset var(--cdsp-border-width) 0 0 0 var(--cds-border-interactive);
+  }
+}
+.cds--switcher__item--divider {
+  @include px {
+    block-size: var(--cdsp-unit);
+  }
+}

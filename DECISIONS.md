@@ -71,3 +71,15 @@ Calls made while building, for review. Each one is easy to change.
   list rows get the leading pixel bar used in menus.
 - **Unordered list bullets are square pixels**; breadcrumb separators become `>`.
 - **Code snippets** follow the level's mono font (VT323 at Bitmap density) and their fade edge is dithered.
+
+## Icons and UI Shell
+- **37 pixel icons on an 8×8 grid**, named after Carbon's icons. Apps use `<PixelIcon name="…">` or named
+  exports (`ChevronDown`, `Close`, …) that mirror `@carbon/icons-react`, so swapping is a one-line import
+  change. A full pixel version of Carbon's 2,000+ icons is out of scope.
+- **Icons inside Carbon components are swapped by CSS** where the icon is stable: list-box and select
+  chevrons, selected-item ticks, search and clear, calendar, overflow menu, modal close, and notification
+  status icons. Other internal icons keep Carbon's drawing, rendered without anti-aliasing.
+- **UI Shell:** thicker current-page bars in the header and side nav, the current side-nav link in the CTA
+  font, stepped motion for the side nav and panels, and a hard shadow on header menus.
+- **Not styled specifically:** AILabel, PageHeader, SidePanel, Tearsheet, Coachmark and Chat button. They
+  still pick up the shared rules (fonts, focus, icons, floating shadow) but have no dedicated overrides.
