@@ -133,6 +133,26 @@ Dither on Gray 100.
 Menus, tooltips and modals are rendered by Carbon at the end of `<body>`. To style those too, set the
 level on `<html>` (as `setPixelLevel` and the switcher do) rather than on a wrapper.
 
+### Pixel icons
+
+Icons inside Carbon's own components (chevrons, close, checkmarks, the overflow menu and so on) are
+swapped for 8×8 pixel drawings automatically. You don't need to change anything.
+
+For icons you place yourself, the package has pixel versions with the same names as `@carbon/icons-react`,
+so switching is an import change:
+
+```jsx
+// import { Add, Settings } from '@carbon/icons-react';
+import { Add, Settings, PixelIcon } from 'carbon-pixel-theme';
+
+<Button renderIcon={Add}>Add</Button>
+<Settings size={16} />
+<PixelIcon name="chevron-down" size={24} title="Expand" />
+```
+
+Sizes that are multiples of 8 keep the pixels square. The drawings live in `src/js/icon-data.ts`.
+After changing them, run `npm run build:icons` to regenerate the Sass copy used by the stylesheet.
+
 ## How it works
 
 - **Tokens.** Each level is a set of `--cdsp-*` custom properties (grid unit, notch size, border width,
@@ -157,6 +177,12 @@ Screenshot tests capture every story tagged `visual` at every level, on White an
 baselines in `tests/__screenshots__/ci`: new stories get their first baseline recorded automatically, and
 an intentional visual change is accepted by running the CI workflow manually with **update screenshots**
 ticked.
+
+## Preview and decisions
+
+- Phone-friendly preview of every component, with the switcher: https://claude.ai/artifact/BgjPSuPie34dQpg4KHRL7e
+  (private; build it yourself with `npm run build:gallery`).
+- [DECISIONS.md](DECISIONS.md) lists every design and engineering decision made during the build.
 
 ## Licences
 

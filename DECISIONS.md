@@ -83,3 +83,10 @@ Calls made while building, for review. Each one is easy to change.
   font, stepped motion for the side nav and panels, and a hard shadow on header menus.
 - **Not styled specifically:** AILabel, PageHeader, SidePanel, Tearsheet, Coachmark and Chat button. They
   still pick up the shared rules (fonts, focus, icons, floating shadow) but have no dedicated overrides.
+
+## Preview gallery
+- **The phone preview renders every `visual` story** with the real `@carbon/react` and the same
+  `PixelSwitcher` apps get. Open modals and the open menu are kept inside their own preview boxes, and the
+  gallery ignores Carbon's modal scroll lock, so the page scrolls normally on a phone.
+- **The static Menu story portals into its own box** instead of `<body>`, so it stays in place on long
+  pages. This doesn't change how the theme styles menus.

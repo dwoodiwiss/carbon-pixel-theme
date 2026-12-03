@@ -62,6 +62,14 @@ function Gallery() {
   );
 }
 
+// Open modals and menus move focus as they mount, which scrolls the page. Put the reader back.
+const startHash = location.hash;
+setTimeout(() => {
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  if (startHash) document.getElementById(startHash.slice(1))?.scrollIntoView();
+  else window.scrollTo(0, 0);
+}, 300);
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Gallery />
