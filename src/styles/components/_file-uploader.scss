@@ -1,0 +1,36 @@
+@use '../mixins' as *;
+
+// FileUploader: pixel dashed drop zone and framed file rows.
+
+.cds--file__drop-container {
+  @include px {
+    border-width: var(--cdsp-border-width);
+    border-radius: 0;
+  }
+}
+.cds--file__drop-container--drag-over {
+  @include px {
+    outline-width: var(--cdsp-focus-width);
+    background: checker(var(--cds-layer-hover), transparent);
+  }
+}
+.cds--file__selected-file {
+  @include px {
+    border-radius: 0;
+    box-shadow: inset 0 0 0 var(--cdsp-field-frame) var(--cds-border-strong);
+  }
+}
+.cds--file__selected-file--invalid {
+  @include px {
+    outline-width: var(--cdsp-focus-width);
+    outline-offset: calc(-1 * var(--cdsp-focus-width));
+  }
+}
+.cds--file-close,
+.cds--file-browse-btn {
+  @include px {
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+    }
+  }
+}

@@ -43,3 +43,11 @@ svg {
     shape-rendering: var(--cdsp-icon-render);
   }
 }
+
+// Form controls don't inherit font-size-adjust from the page by default, so
+// VT323 would render tiny inside inputs.
+:is(input, textarea, select, button, optgroup) {
+  @include px {
+    font-size-adjust: inherit;
+  }
+}

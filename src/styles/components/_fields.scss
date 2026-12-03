@@ -1,0 +1,71 @@
+@use '../mixins' as *;
+
+// Every text-like field Carbon draws: TextInput, PasswordInput, TextArea,
+// NumberInput, Search, Select, DatePicker, TimePicker and the list boxes
+// behind Dropdown, ComboBox and MultiSelect.
+// Thicker bottom rule, square focus at the level's width, and at Bitmap
+// density a full frame so fields read as boxes.
+
+$fields: '.cds--text-input, .cds--text-area, .cds--select-input, .cds--search-input, .cds--number input[type="number"], .cds--number input[type="text"], .cds--date-picker__input, .cds--time-picker__input-field, .cds--list-box';
+
+:is(#{$fields}) {
+  @include px {
+    border-block-end-width: var(--cdsp-border-width);
+    border-radius: 0;
+    box-shadow: inset 0 0 0 var(--cdsp-field-frame) var(--cds-border-strong);
+    transition-timing-function: var(--cdsp-motion);
+
+    &:focus,
+    &[data-invalid],
+    &.cds--text-input--invalid {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+
+// Carbon's date and time inputs use Plex Mono; follow the level's mono font.
+:is(.cds--date-picker__input, .cds--time-picker__input-field) {
+  @include px {
+    font-family: var(--cdsp-font-mono);
+  }
+}
+
+// Invalid and warning outlines on wrappers Carbon draws around fields.
+:is(.cds--text-input__field-wrapper, .cds--text-area__wrapper, .cds--select-input__wrapper,
+  .cds--number__input-wrapper, .cds--list-box)[data-invalid] {
+  @include px {
+    :is(#{$fields}) {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+
+// Number input steppers: square hover, stepped motion.
+.cds--number__control-btn {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+
+// Search magnifier and clear button.
+.cds--search-close {
+  @include px {
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+
+// Fluid forms: the whole tile is the field.
+:is(.cds--text-input--fluid, .cds--text-area--fluid, .cds--number-input--fluid, .cds--select--fluid, .cds--search--fluid) {
+  @include px {
+    box-shadow: inset 0 0 0 var(--cdsp-field-frame) var(--cds-border-strong);
+  }
+}

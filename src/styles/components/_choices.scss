@@ -1,0 +1,247 @@
+@use '../mixins' as *;
+
+// Checkbox, RadioButton, Toggle and Slider.
+
+$check: (
+  '........',
+  '.......#',
+  '......##',
+  '#....##.',
+  '##..##..',
+  '.####...',
+  '..##....',
+  '........',
+);
+$ring: (
+  '..#####..',
+  '.#.....#.',
+  '#.......#',
+  '#.......#',
+  '#.......#',
+  '#.......#',
+  '#.......#',
+  '.#.....#.',
+  '..#####..',
+);
+$dot: (
+  '.##.',
+  '####',
+  '####',
+  '.##.',
+);
+
+// ---------------------------------------------------------------- Checkbox
+// Square box at the level's border width, and a drawn pixel tick.
+.cds--checkbox-label {
+  @include px {
+    &::before {
+      border-radius: 0;
+      border-width: var(--cdsp-unit);
+    }
+  }
+}
+.cds--checkbox:checked + .cds--checkbox-label,
+.cds--checkbox:indeterminate + .cds--checkbox-label,
+.cds--checkbox-label[data-contained-checkbox-state='true'] {
+  @include px {
+    &::before {
+      border-width: 0;
+    }
+  }
+}
+.cds--checkbox:checked + .cds--checkbox-label,
+.cds--checkbox-label[data-contained-checkbox-state='true'] {
+  @include px {
+    &::after {
+      border: 0;
+      inline-size: 0.75rem;
+      block-size: 0.75rem;
+      inset-block-start: 0.3125rem;
+      inset-inline-start: 0.125rem;
+      margin: 0 0 0 0.1875rem;
+      transform: none;
+      background: var(--cds-icon-inverse);
+      @include pixel-mask($check);
+    }
+  }
+}
+.cds--checkbox:indeterminate + .cds--checkbox-label {
+  @include px {
+    &::after {
+      border: 0;
+      inline-size: 0.5rem;
+      block-size: var(--cdsp-unit);
+      inset-block-start: calc(0.6875rem - var(--cdsp-unit) / 2 + 1px);
+      transform: none;
+      background: var(--cds-icon-inverse);
+    }
+  }
+}
+// Read-only ticks follow the text colour.
+:is(.cds--checkbox-group--readonly, .cds--checkbox-wrapper--readonly) .cds--checkbox:checked + .cds--checkbox-label {
+  @include px {
+    &::after {
+      background: var(--cds-text-primary);
+    }
+  }
+}
+// Focus: the box's outline stays square.
+.cds--checkbox:focus + .cds--checkbox-label {
+  @include px {
+    &::before {
+      outline-width: var(--cdsp-focus-width);
+    }
+  }
+}
+
+// ------------------------------------------------------------- RadioButton
+// The ring and dot are pixel circles drawn with masks; the appearance box
+// itself keeps Carbon's focus outline, which reads as a square pixel frame.
+.cds--radio-button__appearance {
+  @include px {
+    position: relative;
+    // Carbon recolours the border for checked, disabled and invalid states;
+    // the pixel ring replaces it in all of them.
+    border-color: transparent !important;
+    border-radius: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: var(--cds-icon-primary);
+      @include pixel-mask($ring);
+    }
+  }
+}
+.cds--radio-button:checked + .cds--radio-button__label .cds--radio-button__appearance {
+  @include px {
+    border-color: transparent;
+    &::before {
+      border-radius: 0;
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      background-color: var(--cds-icon-primary);
+      @include pixel-mask($dot);
+    }
+  }
+}
+.cds--radio-button:disabled + .cds--radio-button__label .cds--radio-button__appearance {
+  @include px {
+    &::after,
+    &::before {
+      background-color: var(--cds-icon-disabled);
+    }
+  }
+}
+.cds--radio-button:focus + .cds--radio-button__label .cds--radio-button__appearance {
+  @include px {
+    outline-width: var(--cdsp-focus-width);
+  }
+}
+.cds--radio-button-group--invalid .cds--radio-button__appearance,
+.cds--radio-button-wrapper--invalid .cds--radio-button__appearance {
+  @include px {
+    &::after {
+      background: var(--cds-support-error);
+    }
+  }
+}
+
+// ------------------------------------------------------------------ Toggle
+// Stepped pill track and knob, dithered off state, stepped motion. The focus
+// ring moves to the appearance box because the clipped track would hide it.
+.cds--toggle__switch {
+  @include px {
+    clip-path: pill();
+    border-radius: 0;
+    background: dither(var(--cds-toggle-off));
+    transition: background-color 120ms var(--cdsp-motion);
+
+    &::before {
+      border-radius: 0;
+      clip-path: pill(var(--cdsp-knob-step));
+      background-color: var(--cdsp-on-ink, var(--cds-icon-on-color));
+      box-shadow: inset 0 0 0 var(--cdsp-field-frame) var(--cds-text-primary);
+      transition: transform 120ms var(--cdsp-motion);
+    }
+    &::after {
+      display: none !important;
+    }
+  }
+}
+.cds--toggle__switch--checked {
+  @include px {
+    background: var(--cds-support-success);
+  }
+}
+.cds--toggle--disabled .cds--toggle__switch {
+  @include px {
+    background: var(--cds-button-disabled);
+  }
+}
+// Default size: a 16px knob with a 4px margin, so it clears the stepped
+// corners of the track (Carbon's 18px knob would be clipped by them).
+.cds--toggle__appearance:not(.cds--toggle__appearance--sm) .cds--toggle__switch {
+  @include px {
+    &::before {
+      inline-size: 1rem;
+      block-size: 1rem;
+      inset-block-start: 0.25rem;
+      inset-inline-start: 0.25rem;
+    }
+  }
+}
+
+// Small toggles: shorter steps so the 8px knob keeps a shape.
+.cds--toggle__appearance--sm .cds--toggle__switch {
+  @include px {
+    clip-path: pill(2px);
+    &::before {
+      clip-path: pill(1px);
+    }
+  }
+}
+.cds--toggle__button:focus + .cds--toggle__label .cds--toggle__appearance,
+.cds--toggle:not(.cds--toggle--disabled):active .cds--toggle__appearance {
+  @include px {
+    outline: var(--cdsp-focus-width) solid var(--cds-focus);
+    outline-offset: var(--cdsp-unit);
+  }
+}
+.cds--toggle__text {
+  @include px {
+    font-family: var(--cdsp-font-cta);
+    font-size-adjust: var(--cdsp-cta-adjust);
+  }
+}
+
+// ------------------------------------------------------------------ Slider
+// A thicker track (dithered where dithering is on), square thumb.
+.cds--slider__track {
+  @include px {
+    block-size: var(--cdsp-border-width);
+    background: dither(var(--cds-border-strong), var(--cdsp-border-width));
+    &::before {
+      inline-size: var(--cdsp-unit);
+    }
+  }
+}
+.cds--slider__filled-track {
+  @include px {
+    block-size: var(--cdsp-border-width);
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+.cds--slider__thumb {
+  @include px {
+    border-radius: 0;
+    clip-path: notch(2px);
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+.cds--slider__thumb:focus {
+  @include px {
+    clip-path: none;
+  }
+}

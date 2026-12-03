@@ -1,3 +1,6 @@
+@use "sass:list";
+@use "sass:string";
+
 // Shared helpers for Carbon Pixel overrides.
 //
 // Every override of a Carbon class goes through `px`, so that
@@ -75,4 +78,26 @@
     background: dither(var(--cdsp-shadow-color, var(--cds-border-strong-01)));
     pointer-events: none;
   }
+}
+
+/// Data-URI SVG drawn from rows of '#' (ink) and '.' (empty), one pixel per
+/// character. Used as a mask, so the shape takes the element's background.
+@function pixel-svg($rows) {
+  $h: list.length($rows);
+  $w: string.length(list.nth($rows, 1));
+  $d: '';
+  @for $y from 1 through $h {
+    $row: list.nth($rows, $y);
+    @for $x from 1 through $w {
+      @if string.slice($row, $x, $x) == '#' {
+        $d: $d + 'M#{$x - 1} #{$y - 1}h1v1h-1z';
+      }
+    }
+  }
+  @return url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 #{$w} #{$h}%22 shape-rendering=%22crispEdges%22%3E%3Cpath d=%22#{$d}%22/%3E%3C/svg%3E');
+}
+
+@mixin pixel-mask($rows) {
+  -webkit-mask: pixel-svg($rows) center / 100% 100% no-repeat;
+  mask: pixel-svg($rows) center / 100% 100% no-repeat;
 }

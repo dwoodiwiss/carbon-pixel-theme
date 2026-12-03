@@ -40,3 +40,11 @@ Calls made while building, for review. Each one is easy to change.
 - **The preview gallery is built from the Storybook stories** tagged `visual`, so there's one source of truth.
 
 ## Components
+- **Fields** (text, password, number, search, select, date/time, list boxes) get a bottom rule at the level's
+  border width and a square focus ring. At Bitmap density they also get a 2px frame so they read as boxes.
+- **Checkbox ticks, radio rings and radio dots are drawn as pixel masks** (8×8 and 9×9 grids) rather than
+  Carbon's rotated borders and circles.
+- **Toggle knob is 16px with a 4px margin** (Carbon's is 18px/3px) so it clears the stepped track corners.
+  Its focus ring moves from the track to the whole toggle, because the stepped track clips outlines.
+- **Toggle "off" tracks are dithered** in Dither and Bitmap levels.
+- **Slider thumbs are square** with a notch; the track is thicker and dithered where dithering is on.

@@ -9,10 +9,6 @@
     "dist",
     "src"
   ],
-  "sideEffects": [
-    "*.css",
-    "*.scss"
-  ],
   "main": "./dist/js/index.js",
   "types": "./dist/js/index.d.ts",
   "exports": {
