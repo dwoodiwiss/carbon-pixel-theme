@@ -1,0 +1,45 @@
+@use 'mixins' as *;
+
+// Page-level type: body text follows the level's body font.
+body,
+[data-pixel-level] {
+  @include px {
+    font-family: var(--cdsp-font-body);
+    font-size-adjust: var(--cdsp-body-adjust);
+  }
+}
+
+// Headings: Carbon's Heading component renders h1–h6; the type classes cover
+// the rest of Carbon's heading styles.
+:is(h1, h2, h3, h4, h5, h6, [class*='cds--type-heading'], [class*='cds--type-productive-heading'],
+  [class*='cds--type-expressive-heading'], [class*='cds--type-fluid-heading'], [class*='cds--type-display']) {
+  @include px {
+    font-family: var(--cdsp-font-heading);
+    font-weight: var(--cdsp-heading-weight);
+    font-size-adjust: var(--cdsp-heading-adjust);
+    letter-spacing: 0;
+  }
+}
+
+// Labels, helper text and other small print.
+:is(.cds--label, .cds--form__helper-text, .cds--form-requirement, [class*='cds--type-label'],
+  [class*='cds--type-helper-text'], [class*='cds--type-legal']) {
+  @include px {
+    font-family: var(--cdsp-font-label);
+  }
+}
+
+// Code keeps a monospace face (VT323 at Bitmap density).
+:is(code, kbd, pre, samp, [class*='cds--type-code']) {
+  @include px {
+    font-family: var(--cdsp-font-mono);
+  }
+}
+
+// Carbon icons are drawn without anti-aliasing, so curves step like pixels.
+// Phase 6 swaps the icons Carbon uses internally for real pixel drawings.
+svg {
+  @include px {
+    shape-rendering: var(--cdsp-icon-render);
+  }
+}

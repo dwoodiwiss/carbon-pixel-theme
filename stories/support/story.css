@@ -1,0 +1,5 @@
+/* Layout helpers for stories only; not part of the theme. */
+html, body { background: var(--cds-background); color: var(--cds-text-primary); }
+.story-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.story-stack { display: flex; flex-direction: column; gap: 1.5rem; max-width: 40rem; }
+.story-caption { font-size: 0.75rem; color: var(--cds-text-secondary); margin: 0 0 0.5rem; }

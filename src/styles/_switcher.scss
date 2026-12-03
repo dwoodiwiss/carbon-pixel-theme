@@ -1,0 +1,155 @@
+@use 'mixins' as *;
+
+// Floating level switcher (createPixelSwitcher / <PixelSwitcher>).
+// It is our own UI, not a Carbon component, so it is not turned off by
+// data-pixel-level="off" and looks the same at every level.
+
+.cdsp-switcher {
+  position: fixed;
+  inset-block-end: max(16px, env(safe-area-inset-bottom, 0px));
+  inset-inline-end: max(16px, env(safe-area-inset-right, 0px));
+  z-index: 9000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-family: 'Silkscreen', 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 14px;
+  font-size-adjust: none;
+  line-height: 1.2;
+  color: var(--cds-text-primary, #161616);
+
+  &,
+  * {
+    box-sizing: border-box;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  svg {
+    shape-rendering: crispEdges;
+  }
+}
+
+.cdsp-switcher__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: var(--cds-background-inverse, #393939);
+  color: var(--cds-text-inverse, #fff) !important;
+  clip-path: notch(4px);
+  box-shadow: none;
+
+  &:hover {
+    background: var(--cds-background-inverse-hover, #4c4c4c);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--cds-focus-inverse, #fff);
+    outline-offset: -4px;
+  }
+  svg {
+    inline-size: 16px;
+    block-size: 16px;
+    fill: currentColor;
+  }
+}
+
+.cdsp-switcher__panel {
+  position: relative;
+  isolation: isolate;
+  inline-size: min(280px, calc(100vw - 32px));
+  padding: 12px;
+
+  // Fill and dithered shadow are pseudo-layers, so the shadow can be a pattern.
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  &::before {
+    z-index: -2;
+    transform: translate(6px, 6px);
+    background: checker(var(--cds-text-primary, #161616), transparent, 4px);
+  }
+  &::after {
+    z-index: -1;
+    background: var(--cds-layer-01, #f4f4f4);
+    box-shadow: inset 0 0 0 2px var(--cds-border-strong-01, #8d8d8d);
+  }
+  &[hidden] {
+    display: none;
+  }
+}
+
+.cdsp-switcher__legend {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--cds-text-secondary, #525252);
+}
+
+.cdsp-switcher__group + .cdsp-switcher__legend {
+  margin-block-start: 14px;
+}
+
+.cdsp-switcher__group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+
+  &--themes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cdsp-switcher__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 40px;
+  padding: 0 10px;
+  border: 0;
+  background: var(--cds-layer-02, #fff);
+  text-align: start;
+
+  &:hover {
+    background: var(--cds-layer-hover-02, #e8e8e8);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--cds-focus, #0f62fe);
+    outline-offset: -2px;
+  }
+  &[aria-checked='true'] {
+    background: var(--cds-background-inverse, #393939);
+    color: var(--cds-text-inverse, #fff);
+  }
+
+  .cdsp-switcher__group--themes & {
+    justify-content: center;
+    padding: 0 4px;
+  }
+}
+
+.cdsp-switcher__meter {
+  display: inline-flex;
+  gap: 2px;
+  margin-inline-start: auto;
+
+  i {
+    inline-size: 8px;
+    block-size: 8px;
+    border: 2px solid currentColor;
+  }
+  i.on {
+    background: currentColor;
+  }
+}

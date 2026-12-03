@@ -1,0 +1,24 @@
+@use '../mixins' as *;
+
+// Link: a thick, square underline one unit tall instead of the thin
+// anti-aliased one, and a square focus outline.
+
+.cds--link {
+  @include px {
+    text-decoration-thickness: var(--cdsp-unit);
+    text-underline-offset: calc(var(--cdsp-unit) + 2px);
+    text-decoration-skip-ink: none;
+
+    &:focus:not(.cds--link--disabled),
+    &:active:not(.cds--link--disabled) {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: var(--cdsp-unit);
+    }
+  }
+}
+
+.cds--link__icon {
+  @include px {
+    margin-inline-start: calc(4 * var(--cdsp-unit));
+  }
+}

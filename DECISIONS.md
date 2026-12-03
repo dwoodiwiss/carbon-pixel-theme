@@ -1,0 +1,42 @@
+# Decisions log
+
+Calls made while building, for review. Each one is easy to change.
+
+## Setup
+- **One branch, one PR.** Darren asked not to approve each phase, so all six phases land as separate commits
+  on one branch and one pull request, instead of six PRs merged one by one.
+- **Initial commit on `main`.** The repo was empty, so `main` got a one-file initial commit to give the PR a
+  base.
+- **No licence.** The repo is private, so I didn't pick one. `package.json` says `UNLICENSED`.
+- **Install from GitHub.** The package isn't published to npm; apps install `github:dwoodiwiss/carbon-pixel-theme`
+  and the `prepare` script builds it.
+
+## Architecture
+- **Level attribute:** `data-pixel-level="off | block | dither | bitmap | bitmap-1bit"`. `bitmap` is Bitmap
+  Color. No attribute means Block.
+- **Off** turns off every override inside it, including levels nested further down. Implemented by wrapping
+  every override in `:not([data-pixel-level="off"], [data-pixel-level="off"] *)`.
+- **Colours are never redefined per level** except in Bitmap 1-bit, so Carbon's White/G10/G90/G100 all work.
+- **Bitmap 1-bit uses one tint.** Carbon paints hover, selected and accent states as flat colours, so 1-bit
+  maps them to a 16% mix of ink and paper instead of a dither pattern. Disabled text keeps Carbon's grey.
+- **Dither never sits behind text.** Dithered fills are used for shadows, tracks, off states and icon-only
+  hovers, never under a label.
+- **Pixel fonts scale with `font-size-adjust`** instead of changing Carbon's type sizes, so layouts keep
+  Carbon's metrics. VT323 body text is scaled up to Plex's x-height.
+- **Carbon's sizes are kept.** The Bitmap explorer made controls 48px tall; the theme keeps Carbon's own
+  sizes (sm/md/lg) so it doesn't break layouts.
+- **Icons render with `shape-rendering: crispEdges`** at every level, so curves step like pixels.
+
+## Switcher
+- The floating switcher includes Carbon's four themes as well as the levels (turn off with `themes={false}`).
+- It is plain DOM with a thin React wrapper, so non-React pages can use it too.
+- It always looks pixel, even when the page is set to Off, so it's recognisable.
+
+## Testing and preview
+- **Screenshot baselines are owned by CI** (Playwright Docker image), and new stories record their first
+  baseline automatically. Local runs write to a git-ignored folder.
+- **Screenshots cover Off, the four levels, on White and G100** (not G10/G90), to keep the count manageable.
+- **Plex is self-hosted in previews and tests** so they never depend on IBM's font CDN.
+- **The preview gallery is built from the Storybook stories** tagged `visual`, so there's one source of truth.
+
+## Components

@@ -1,0 +1,182 @@
+@use "sass:map";
+
+// Pixel tokens (--cdsp-*) for each level.
+//
+// Levels are chosen with `data-pixel-level` on any element (usually <html>):
+//   off | block | dither | bitmap | bitmap-1bit
+// With no attribute anywhere, the default level (Block) applies.
+// Levels nest: the closest ancestor with the attribute wins for its subtree.
+// Colour tokens are never declared here: components read Carbon's --cds-*
+// tokens directly, so a nested <Theme> recolours them correctly.
+// They combine with Carbon's own themes (White, g10, g90, g100), because all
+// colours come from Carbon's --cds-* tokens.
+
+$font-plex: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+$font-plex-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+$font-pixelify: 'Pixelify Sans', #{$font-plex};
+$font-silkscreen: 'Silkscreen', #{$font-plex-mono};
+$font-vt323: 'VT323', #{$font-plex-mono};
+
+$levels: (
+  block: (
+    unit: 2px,
+    notch: 4px,
+    step: 4px,
+    knob-step: 2px,
+    border-width: 2px,
+    focus-width: 2px,
+    shadow-offset: 4px,
+    lift: 2px,
+    dither-size: 4px,
+    dither-gap: initial,
+    container-outline: 0px,
+    icon-render: crispEdges,
+    motion: steps(3, end),
+    font-heading: $font-pixelify,
+    font-body: $font-plex,
+    font-label: $font-plex-mono,
+    font-cta: $font-pixelify,
+    font-mono: $font-plex-mono,
+    heading-adjust: none,
+    body-adjust: none,
+    cta-adjust: 0.56,
+    heading-weight: 600,
+  ),
+  dither: (
+    unit: 2px,
+    notch: 4px,
+    step: 4px,
+    knob-step: 2px,
+    border-width: 2px,
+    focus-width: 2px,
+    shadow-offset: 6px,
+    lift: 2px,
+    dither-size: 4px,
+    dither-gap: transparent,
+    container-outline: 0px,
+    icon-render: crispEdges,
+    motion: steps(3, end),
+    font-heading: $font-silkscreen,
+    font-body: $font-plex-mono,
+    font-label: $font-plex-mono,
+    font-cta: $font-silkscreen,
+    font-mono: $font-plex-mono,
+    heading-adjust: 0.46,
+    body-adjust: none,
+    cta-adjust: 0.66,
+    heading-weight: 400,
+  ),
+  bitmap: (
+    unit: 4px,
+    notch: 8px,
+    step: 4px,
+    knob-step: 4px,
+    border-width: 4px,
+    focus-width: 4px,
+    shadow-offset: 8px,
+    lift: 4px,
+    dither-size: 8px,
+    dither-gap: transparent,
+    container-outline: 0px,
+    icon-render: crispEdges,
+    motion: steps(2, end),
+    font-heading: $font-silkscreen,
+    font-body: $font-vt323,
+    font-label: $font-vt323,
+    font-cta: $font-silkscreen,
+    font-mono: $font-vt323,
+    heading-adjust: 0.46,
+    body-adjust: 0.58,
+    cta-adjust: 0.66,
+    heading-weight: 400,
+  ),
+);
+// Bitmap 1-bit = Bitmap density with a two-ink palette.
+$levels: map.merge($levels, (bitmap-1bit: map.merge(map.get($levels, bitmap), (container-outline: 4px))));
+
+@mixin level-tokens($name) {
+  $tokens: map.get($levels, $name);
+  @each $key, $value in $tokens {
+    --cdsp-#{$key}: #{$value};
+  }
+}
+
+// Block is the default: it applies when no level is set.
+:root,
+[data-pixel-level='block'],
+[data-pixel-level='off'] {
+  @include level-tokens(block);
+}
+@each $name in (dither, bitmap, bitmap-1bit) {
+  [data-pixel-level='#{$name}'] {
+    @include level-tokens($name);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Bitmap 1-bit palette: two inks (the theme's text and background) plus
+// Carbon's interactive blue and error red. Everything else in Carbon's token
+// set is remapped. Hover/selected states use one light tint of ink, because
+// Carbon applies them as flat background colours.
+// Re-declared on Carbon's theme and layer classes so a nested <Theme> or
+// <Layer> can't bring its greys back.
+// ---------------------------------------------------------------------------
+$one-bit-scope: '[data-pixel-level="bitmap-1bit"], [data-pixel-level="bitmap-1bit"] :is(.cds--white, .cds--g10, .cds--g90, .cds--g100, .cds--layer-one, .cds--layer-two, .cds--layer-three)';
+
+$one-bit-paper: (
+  layer-01, layer-02, layer-03, layer, layer-background, layer-background-01, layer-background-02, layer-background-03,
+  field, field-01, field-02, field-03,
+  notification-background-error, notification-background-info, notification-background-success, notification-background-warning,
+  skeleton-background, background-brand,
+);
+$one-bit-tint: (
+  background-hover, background-active, background-selected, background-selected-hover,
+  layer-hover, layer-hover-01, layer-hover-02, layer-hover-03,
+  layer-active, layer-active-01, layer-active-02, layer-active-03,
+  layer-selected, layer-selected-01, layer-selected-02, layer-selected-03,
+  layer-selected-hover, layer-selected-hover-01, layer-selected-hover-02, layer-selected-hover-03,
+  layer-accent, layer-accent-01, layer-accent-02, layer-accent-03,
+  layer-accent-hover, layer-accent-hover-01, layer-accent-hover-02, layer-accent-hover-03,
+  layer-accent-active, layer-accent-active-01, layer-accent-active-02, layer-accent-active-03,
+  field-hover, field-hover-01, field-hover-02, field-hover-03, notification-action-hover,
+);
+$one-bit-ink: (
+  border-subtle, border-subtle-00, border-subtle-01, border-subtle-02, border-subtle-03,
+  border-subtle-selected, border-subtle-selected-01, border-subtle-selected-02, border-subtle-selected-03,
+  border-strong, border-strong-01, border-strong-02, border-strong-03,
+  border-tile, border-tile-01, border-tile-02, border-tile-03, border-inverse,
+  text-secondary, text-helper, text-placeholder,
+  icon-primary, icon-secondary,
+  support-success, support-warning, support-info, support-caution-major, support-caution-minor, support-caution-undefined,
+  toggle-off, skeleton-element, layer-selected-inverse,
+  button-secondary, button-secondary-hover, button-secondary-active, button-separator,
+  tag-background-blue, tag-background-cool-gray, tag-background-cyan, tag-background-gray, tag-background-green,
+  tag-background-magenta, tag-background-purple, tag-background-red, tag-background-teal, tag-background-warm-gray,
+  tag-border-blue, tag-border-cool-gray, tag-border-cyan, tag-border-gray, tag-border-green,
+  tag-border-magenta, tag-border-purple, tag-border-red, tag-border-teal, tag-border-warm-gray,
+);
+$one-bit-on-ink: (
+  tag-color-blue, tag-color-cool-gray, tag-color-cyan, tag-color-gray, tag-color-green,
+  tag-color-magenta, tag-color-purple, tag-color-red, tag-color-teal, tag-color-warm-gray,
+);
+
+#{$one-bit-scope} {
+  // Raw inks are captured from Carbon's own tokens, which are never remapped.
+  --cdsp-ink: var(--cds-text-primary);
+  --cdsp-paper: var(--cds-background);
+  --cdsp-tint: color-mix(in srgb, var(--cds-text-primary) 16%, var(--cds-background));
+  --cdsp-shadow-color: var(--cds-text-primary);
+  --cdsp-on-ink: var(--cds-background);
+  @each $t in $one-bit-paper {
+    --cds-#{$t}: var(--cds-background);
+  }
+  @each $t in $one-bit-tint {
+    --cds-#{$t}: color-mix(in srgb, var(--cds-text-primary) 16%, var(--cds-background));
+  }
+  @each $t in $one-bit-ink {
+    --cds-#{$t}: var(--cds-text-primary);
+  }
+  @each $t in $one-bit-on-ink {
+    --cds-#{$t}: var(--cds-background);
+  }
+}

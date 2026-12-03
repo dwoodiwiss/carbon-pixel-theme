@@ -1,0 +1,92 @@
+@use '../mixins' as *;
+
+// Button, IconButton, ButtonSet, DangerButton.
+// Notched corners, pixel font, stepped motion, square inset focus ring,
+// and a one-unit press.
+
+.cds--btn {
+  @include px {
+    clip-path: notch();
+    font-family: var(--cdsp-font-cta);
+    font-size-adjust: var(--cdsp-cta-adjust);
+    letter-spacing: 0.02em;
+    transition-timing-function: var(--cdsp-motion);
+    transition-property: background, color, border-color, transform;
+
+    &:active:not(:disabled, .cds--btn--disabled) {
+      transform: translateY(var(--cdsp-unit));
+    }
+
+    &:focus {
+      box-shadow:
+        inset 0 0 0 var(--cdsp-focus-width) var(--cds-button-focus-color, var(--cds-focus)),
+        inset 0 0 0 calc(2 * var(--cdsp-focus-width)) var(--cds-background);
+    }
+  }
+}
+
+// Outlined variants get the level's border width, and a one-pixel corner
+// notch so the border reads as a pixel-rounded box rather than brackets.
+:is(.cds--btn--tertiary, .cds--btn--danger--tertiary) {
+  @include px {
+    border-width: var(--cdsp-border-width);
+    clip-path: notch(var(--cdsp-border-width));
+  }
+}
+
+// Secondary is filled with ink in Bitmap 1-bit, so its label flips to paper.
+.cds--btn--secondary {
+  @include px {
+    color: var(--cdsp-on-ink, var(--cds-text-on-color));
+    &:hover,
+    &:focus {
+      color: var(--cdsp-on-ink, var(--cds-text-on-color));
+    }
+  }
+}
+
+// Ghost and icon-only buttons: hover can be dithered because the
+// icon sits on top, not text.
+.cds--btn--ghost.cds--btn--icon-only {
+  @include px {
+    &:hover:not(:disabled) {
+      background: dither(var(--cds-background-hover));
+    }
+    &.cds--btn--selected {
+      background: dither(var(--cds-background-selected));
+    }
+  }
+}
+
+// Ghost focus uses one ring only (no background ring).
+:is(.cds--btn--ghost, .cds--btn--danger--ghost) {
+  @include px {
+    &:focus {
+      box-shadow: inset 0 0 0 var(--cdsp-focus-width) var(--cds-button-focus-color, var(--cds-focus));
+    }
+  }
+}
+
+// Disabled buttons stay solid so their label stays readable.
+:is(.cds--btn:disabled, .cds--btn.cds--btn--disabled) {
+  @include px {
+    transform: none;
+  }
+}
+
+// Skeleton: a dithered block with no shimmer sweep, in dither levels.
+.cds--btn.cds--skeleton {
+  @include px {
+    background: dither(var(--cds-skeleton-element), var(--cdsp-dither-size));
+    &::before {
+      animation-timing-function: steps(6, end);
+    }
+  }
+}
+
+// ButtonSet: keep a visible unit gap between stacked or side-by-side buttons.
+.cds--btn-set {
+  @include px {
+    gap: var(--cdsp-unit);
+  }
+}

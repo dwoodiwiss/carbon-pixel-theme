@@ -1,0 +1,79 @@
+{
+  "name": "carbon-pixel-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pixel-art theme layer for IBM Carbon v11: four pixel levels on top of the real @carbon/react.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": [
+    "*.css",
+    "*.scss"
+  ],
+  "main": "./dist/js/index.js",
+  "types": "./dist/js/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/js/index.d.ts",
+      "default": "./dist/js/index.js"
+    },
+    "./css": "./dist/carbon-pixel.css",
+    "./carbon-pixel.css": "./dist/carbon-pixel.css",
+    "./fonts.css": "./src/fonts.css",
+    "./scss": "./src/styles/index.scss",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "sass --no-source-map --style=compressed src/styles/index.scss dist/carbon-pixel.css && sass --no-source-map src/styles/index.scss dist/carbon-pixel.expanded.css",
+    "build:js": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p tsconfig.json",
+    "storybook": "storybook dev -p 6006",
+    "build:storybook": "storybook build -o storybook-static --quiet",
+    "gallery": "vite -c vite.gallery.config.ts",
+    "build:gallery": "vite build -c vite.gallery.config.ts",
+    "test:visual": "npm run build:storybook && playwright test",
+    "test:visual:update": "npm run build:storybook && playwright test --update-snapshots"
+  },
+  "peerDependencies": {
+    "@carbon/react": "^1.60.0",
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "@carbon/react": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@fontsource/pixelify-sans": "^5.3.0",
+    "@fontsource/silkscreen": "^5.3.0",
+    "@fontsource/vt323": "^5.3.0"
+  },
+  "devDependencies": {
+    "@carbon/icons-react": "^11.93.0",
+    "@carbon/react": "^1.122.0",
+    "@carbon/styles": "^1.121.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@playwright/test": "^1.63.0",
+    "@storybook/react": "^11.0.2",
+    "@storybook/react-vite": "^11.0.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sass": "^1.108.2",
+    "storybook": "^11.0.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

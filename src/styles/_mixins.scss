@@ -1,0 +1,78 @@
+// Shared helpers for Carbon Pixel overrides.
+//
+// Every override of a Carbon class goes through `px`, so that
+// `data-pixel-level="off"` on any ancestor (usually <html>) turns the
+// whole theme off and leaves stock Carbon underneath.
+
+@mixin px {
+  &:not([data-pixel-level='off'], [data-pixel-level='off'] *) {
+    @content;
+  }
+}
+
+/// Polygon with square notches of size $n cut from each corner.
+@function notch($n: var(--cdsp-notch)) {
+  @return polygon(
+    #{$n} 0,
+    calc(100% - #{$n}) 0,
+    calc(100% - #{$n}) #{$n},
+    100% #{$n},
+    100% calc(100% - #{$n}),
+    calc(100% - #{$n}) calc(100% - #{$n}),
+    calc(100% - #{$n}) 100%,
+    #{$n} 100%,
+    #{$n} calc(100% - #{$n}),
+    0 calc(100% - #{$n}),
+    0 #{$n},
+    #{$n} #{$n}
+  );
+}
+
+/// Stepped "pixel pill": two steps on every corner, each $s wide.
+@function pill($s: var(--cdsp-step)) {
+  $s2: calc(2 * #{$s});
+  @return polygon(
+    #{$s2} 0, calc(100% - #{$s2}) 0,
+    calc(100% - #{$s2}) #{$s}, calc(100% - #{$s}) #{$s},
+    calc(100% - #{$s}) #{$s2}, 100% #{$s2},
+    100% calc(100% - #{$s2}), calc(100% - #{$s}) calc(100% - #{$s2}),
+    calc(100% - #{$s}) calc(100% - #{$s}), calc(100% - #{$s2}) calc(100% - #{$s}),
+    calc(100% - #{$s2}) 100%, #{$s2} 100%,
+    #{$s2} calc(100% - #{$s}), #{$s} calc(100% - #{$s}),
+    #{$s} calc(100% - #{$s2}), 0 calc(100% - #{$s2}),
+    0 #{$s2}, #{$s} #{$s2},
+    #{$s} #{$s}, #{$s2} #{$s}
+  );
+}
+
+/// A checkerboard of $color. In levels without dithering
+/// (--cdsp-dither-gap unset) the gap falls back to $color, so the fill is solid.
+@function dither($color, $size: var(--cdsp-dither-size)) {
+  @return repeating-conic-gradient(#{$color} 0 25%, var(--cdsp-dither-gap, #{$color}) 0 50%) 0 0 / #{$size} #{$size};
+}
+
+/// Always a checkerboard, whatever the level.
+@function checker($color, $gap: transparent, $size: var(--cdsp-dither-size)) {
+  @return repeating-conic-gradient(#{$color} 0 25%, #{$gap} 0 50%) 0 0 / #{$size} #{$size};
+}
+
+/// Pixel focus ring: a square inset outline at the level's focus width.
+@mixin focus-ring($color: var(--cds-focus)) {
+  outline: var(--cdsp-focus-width) solid #{$color};
+  outline-offset: calc(-1 * var(--cdsp-focus-width));
+}
+
+/// Hard (or dithered) offset shadow drawn by a pseudo-element, so it can be
+/// a pattern. The host needs position: relative.
+@mixin hard-shadow($pseudo: before) {
+  isolation: isolate;
+  &::#{$pseudo} {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: translate(var(--cdsp-shadow-offset), var(--cdsp-shadow-offset));
+    background: dither(var(--cdsp-shadow-color, var(--cds-border-strong-01)));
+    pointer-events: none;
+  }
+}
