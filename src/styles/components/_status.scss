@@ -1,0 +1,148 @@
+@use '../mixins' as *;
+
+// Tag, Loading, InlineLoading, ProgressBar, ProgressIndicator, Skeletons and
+// the small status indicators.
+
+// -------------------------------------------------------------------- Tag
+.cds--tag {
+  @include px {
+    border-radius: 0;
+    clip-path: pill(var(--cdsp-knob-step));
+    font-family: var(--cdsp-font-label);
+    transition-timing-function: var(--cdsp-motion);
+
+    &:focus,
+    &:focus-visible {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+.cds--tag--outline {
+  @include px {
+    clip-path: notch(var(--cdsp-unit));
+    box-shadow: inset 0 0 0 var(--cdsp-unit) var(--cds-background-inverse);
+  }
+}
+.cds--tag__close-icon {
+  @include px {
+    border-radius: 0;
+  }
+}
+
+// --------------------------------------------------------------- Loading
+// The spinner turns in eight hard steps, like a sprite.
+:is(.cds--loading, .cds--inline-loading__animation .cds--loading) {
+  @include px {
+    animation-timing-function: steps(8, end) !important;
+  }
+}
+.cds--loading__svg {
+  @include px {
+    shape-rendering: crispEdges;
+  }
+}
+.cds--loading__stroke,
+.cds--loading__background {
+  @include px {
+    stroke-width: 12;
+  }
+}
+.cds--loading--small :is(.cds--loading__stroke, .cds--loading__background) {
+  @include px {
+    stroke-width: 18;
+  }
+}
+.cds--loading-overlay {
+  @include px {
+    background: dither(var(--cds-overlay));
+  }
+}
+
+// ------------------------------------------------------------ ProgressBar
+// The track is cut into segments; the bar fills them.
+.cds--progress-bar__track {
+  @include px {
+    block-size: calc(4 * var(--cdsp-unit));
+    background: dither(var(--cds-border-subtle));
+    -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(4 * var(--cdsp-unit)), transparent 0 calc(5 * var(--cdsp-unit)));
+    mask: repeating-linear-gradient(90deg, #000 0 calc(4 * var(--cdsp-unit)), transparent 0 calc(5 * var(--cdsp-unit)));
+  }
+}
+.cds--progress-bar--small .cds--progress-bar__track {
+  @include px {
+    block-size: calc(2 * var(--cdsp-unit));
+  }
+}
+.cds--progress-bar__bar {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+.cds--progress-bar--indeterminate .cds--progress-bar__track {
+  @include px {
+    &::after {
+      animation-timing-function: steps(12, end);
+    }
+  }
+}
+
+// ------------------------------------------------------ ProgressIndicator
+.cds--progress-line {
+  @include px {
+    block-size: var(--cdsp-border-width);
+  }
+}
+.cds--progress-step--complete .cds--progress-line,
+.cds--progress-step--current .cds--progress-line {
+  @include px {
+    block-size: var(--cdsp-border-width);
+  }
+}
+.cds--progress--vertical .cds--progress-line {
+  @include px {
+    inline-size: var(--cdsp-border-width);
+  }
+}
+.cds--progress-step-button {
+  @include px {
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+    }
+  }
+}
+.cds--progress-label {
+  @include px {
+    font-family: var(--cdsp-font-label);
+  }
+}
+.cds--progress-step--current .cds--progress-label {
+  @include px {
+    font-family: var(--cdsp-font-cta);
+    font-size-adjust: var(--cdsp-cta-adjust);
+  }
+}
+
+// -------------------------------------------------------------- Skeletons
+// Skeletons are dithered blocks with a stepped shimmer.
+:is(.cds--skeleton__text, .cds--skeleton__placeholder, .cds--skeleton, .cds--icon--skeleton) {
+  @include px {
+    border-radius: 0;
+    &::before {
+      animation-timing-function: steps(6, end) !important;
+    }
+  }
+}
+:is(.cds--skeleton__text, .cds--skeleton__placeholder) {
+  @include px {
+    background: dither(var(--cds-skeleton-background));
+  }
+}
+
+// -------------------------------------------- Badge, icon and shape indicators
+.cds--badge-indicator {
+  @include px {
+    border-radius: 0;
+    clip-path: notch(2px);
+  }
+}

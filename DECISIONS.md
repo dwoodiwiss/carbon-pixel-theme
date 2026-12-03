@@ -55,3 +55,11 @@ Calls made while building, for review. Each one is easy to change.
 - **Selected tabs** use the pixel CTA font and a thicker bar; contained tabs get notched top corners.
 - **ContentSwitcher** loses its rounded ends (notched instead) and uses the CTA font.
 - **Calendar:** square day cells, notched selected day, dithered range band, square "today" pixel.
+- **Notifications** get a status bar twice Carbon's width, and in Dither and Bitmap levels a dithered stripe
+  beside it. Titles use the heading font.
+- **Tags** are stepped pills; outline tags get a notched box.
+- **Loading spinners turn in eight hard steps**, like a sprite, with a thicker stroke.
+- **Progress bars are segmented**, with a dithered empty track. Indeterminate bars move in steps.
+- **Popover carets are redrawn as a stepped triangle.**
+- **Modal scrims are dithered** in Dither and Bitmap levels (solid in Block). Modal titles use the heading font.
+- **Skeletons are dithered blocks** with a stepped shimmer.

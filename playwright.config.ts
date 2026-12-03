@@ -20,6 +20,7 @@ export default defineConfig({
   webServer: {
     command: 'node scripts/serve.mjs storybook-static 6007',
     url: 'http://localhost:6007/index.json',
+    timeout: 20_000,
     reuseExistingServer: !process.env.CI,
   },
 });

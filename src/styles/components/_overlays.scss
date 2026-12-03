@@ -1,0 +1,89 @@
+@use '../mixins' as *;
+
+// Popover, Tooltip, Toggletip, DefinitionTooltip and Modal.
+
+// --------------------------------------------------------------- Popovers
+.cds--popover-content {
+  @include px {
+    border-radius: 0;
+  }
+}
+.cds--popover--border > .cds--popover > .cds--popover-content {
+  @include px {
+    outline-width: var(--cdsp-unit);
+    outline-offset: calc(-1 * var(--cdsp-unit));
+  }
+}
+// The caret is redrawn as a three-step pixel triangle. Carbon rotates one
+// caret shape for each side, so one stepped polygon covers every placement.
+.cds--popover-caret {
+  @include px {
+    clip-path: polygon(
+      0 0, 100% 0, 100% 34%, 83% 34%, 83% 67%, 66% 67%, 66% 100%, 34% 100%, 34% 67%, 17% 67%, 17% 34%, 0 34%
+    ) !important;
+  }
+}
+.cds--tooltip-content,
+.cds--toggletip-content,
+.cds--definition-tooltip {
+  @include px {
+    font-family: var(--cdsp-font-body);
+  }
+}
+.cds--definition-term {
+  @include px {
+    border-block-end-width: var(--cdsp-unit);
+    border-block-end-style: dotted;
+  }
+}
+.cds--toggletip-button {
+  @include px {
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+    }
+  }
+}
+
+// ------------------------------------------------------------------ Modal
+// A dithered scrim in dithering levels, and a framed, square dialog.
+.cds--modal {
+  @include px {
+    background: dither(var(--cds-overlay));
+  }
+}
+.cds--modal-container {
+  @include px {
+    border-radius: 0;
+  }
+}
+.cds--modal-header__heading {
+  @include px {
+    font-family: var(--cdsp-font-heading);
+    font-weight: var(--cdsp-heading-weight);
+    font-size-adjust: var(--cdsp-heading-adjust);
+  }
+}
+.cds--modal-header__label {
+  @include px {
+    font-family: var(--cdsp-font-label);
+  }
+}
+.cds--modal-close {
+  @include px {
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+// Footer buttons keep their notches but drop the gap Carbon doesn't expect.
+.cds--modal-footer .cds--btn {
+  @include px {
+    clip-path: none;
+  }
+}
+.cds--modal-footer {
+  @include px {
+    border-block-start: var(--cdsp-field-frame) solid var(--cds-border-strong);
+  }
+}

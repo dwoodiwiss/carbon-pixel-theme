@@ -1,0 +1,64 @@
+@use '../mixins' as *;
+
+// InlineNotification, ToastNotification, ActionableNotification, Callout.
+// A wider status bar, plus a dithered second stripe in dithering levels.
+
+$notification: '.cds--inline-notification, .cds--toast-notification, .cds--actionable-notification, .cds--callout';
+
+// Status colour per kind, for the dithered stripe. High-contrast
+// notifications use Carbon's inverse support colours.
+$kinds: (
+  error: error,
+  success: success,
+  warning: warning,
+  warning-alt: warning,
+  info: info,
+  info-square: info,
+);
+
+:is(#{$notification}) {
+  @include px {
+    border-radius: 0;
+    border-inline-start-width: calc(2 * var(--cdsp-unit)) !important;
+    background-image: checker(var(--cdsp-status, transparent), transparent);
+    background-size: var(--cdsp-dither-size) var(--cdsp-dither-size);
+    background-repeat: repeat-y;
+    background-position: 0 0;
+    box-shadow: inset 0 0 0 var(--cdsp-field-frame) var(--cds-border-strong);
+  }
+}
+
+$families: (inline-notification, toast-notification, actionable-notification, callout);
+
+@each $kind, $support in $kinds {
+  @each $f in $families {
+    .cds--#{$f}--#{$kind} {
+      @include px {
+        --cdsp-status: color-mix(in srgb, var(--cds-support-#{$support}-inverse) calc(var(--cdsp-dither-on, 1) * 100%), transparent);
+      }
+    }
+    .cds--#{$f}--low-contrast.cds--#{$f}--#{$kind},
+    .cds--callout.cds--#{$f}--#{$kind} {
+      @include px {
+        --cdsp-status: color-mix(in srgb, var(--cds-support-#{$support}) calc(var(--cdsp-dither-on, 1) * 100%), transparent);
+      }
+    }
+  }
+}
+
+// Titles use the heading face.
+:is(.cds--inline-notification__title, .cds--toast-notification__title, .cds--actionable-notification__title, .cds--callout__title) {
+  @include px {
+    font-family: var(--cdsp-font-heading);
+    font-weight: var(--cdsp-heading-weight);
+    font-size-adjust: var(--cdsp-heading-adjust);
+  }
+}
+:is(.cds--inline-notification__close-button, .cds--toast-notification__close-button, .cds--actionable-notification__close-button) {
+  @include px {
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
