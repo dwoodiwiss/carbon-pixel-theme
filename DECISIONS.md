@@ -63,3 +63,11 @@ Calls made while building, for review. Each one is easy to change.
 - **Popover carets are redrawn as a stepped triangle.**
 - **Modal scrims are dithered** in Dither and Bitmap levels (solid in Block). Modal titles use the heading font.
 - **Skeletons are dithered blocks** with a stepped shimmer.
+- **Tiles get a hard offset shadow** (dithered in Dither and Bitmap), and clickable/selectable tiles lift one
+  step on hover. The shadow is a masked pseudo-element so the tile keeps its own background. Expandable
+  tiles skip the shadow because they clip their overflow while animating.
+- **Table, list and accordion rules** are half a unit thick (1px in Block, 2px in Bitmap) so dense data stays
+  calm; header rules are a full unit. Selected rows, tree nodes, open accordion items and selected structured
+  list rows get the leading pixel bar used in menus.
+- **Unordered list bullets are square pixels**; breadcrumb separators become `>`.
+- **Code snippets** follow the level's mono font (VT323 at Bitmap density) and their fade edge is dithered.

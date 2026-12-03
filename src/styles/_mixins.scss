@@ -66,17 +66,26 @@
 }
 
 /// Hard (or dithered) offset shadow drawn by a pseudo-element, so it can be
-/// a pattern. The host needs position: relative.
+/// a pattern. The part of the pseudo-element that sits under the host is
+/// masked away, so the host keeps its own background. The host needs
+/// position: relative. Use --cdsp-shadow-shift to move the shadow further
+/// (e.g. when the host lifts on hover).
 @mixin hard-shadow($pseudo: before) {
   isolation: isolate;
   &::#{$pseudo} {
+    $o: calc(var(--cdsp-shadow-offset) + var(--cdsp-shadow-shift, 0px));
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    transform: translate(var(--cdsp-shadow-offset), var(--cdsp-shadow-offset));
-    background: dither(var(--cdsp-shadow-color, var(--cds-border-strong-01)));
+    transform: translate(#{$o}, #{$o});
+    background: dither(
+      var(--cdsp-shadow-color, color-mix(in srgb, var(--cds-border-strong-01) calc(60% + var(--cdsp-dither-on, 0) * 40%), var(--cds-background)))
+    );
+    -webkit-mask: linear-gradient(to left, #000 #{$o}, transparent 0), linear-gradient(to top, #000 #{$o}, transparent 0);
+    mask: linear-gradient(to left, #000 #{$o}, transparent 0), linear-gradient(to top, #000 #{$o}, transparent 0);
     pointer-events: none;
+    transition: transform 80ms var(--cdsp-motion);
   }
 }
 

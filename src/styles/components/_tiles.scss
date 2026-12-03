@@ -1,0 +1,121 @@
+@use '../mixins' as *;
+
+// Tile (base, clickable, selectable, radio, expandable), Card-like
+// containers, ContainedList and StructuredList.
+
+// Base, clickable, selectable and radio tiles: hard offset shadow (dithered
+// in dithering levels). Bitmap 1-bit adds an ink frame because every layer is
+// paper. Expandable tiles animate their height with overflow hidden, which
+// would clip a shadow, so they only get the frame.
+.cds--tile:not(.cds--tile--expandable) {
+  @include px {
+    position: relative;
+    @include hard-shadow(before);
+  }
+}
+.cds--tile {
+  @include px {
+    border-radius: 0;
+    box-shadow: inset 0 0 0 var(--cdsp-container-outline) var(--cds-text-primary);
+    transition-property: background-color, transform, outline;
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+// Shadows sit outside the tile, so leave room for them between tiles.
+.cds--tile-group .cds--tile,
+.cds--tile + .cds--tile {
+  @include px {
+    margin-block-end: var(--cdsp-shadow-offset);
+  }
+}
+
+// Clickable and selectable tiles lift one step towards the pointer on hover.
+:is(.cds--tile--clickable, .cds--tile--selectable, .cds--tile--radio, .cds--radio-tile, .cds--selectable-tile) {
+  @include px {
+    &:hover:not(.cds--tile--disabled, [disabled]) {
+      transform: translate(calc(-1 * var(--cdsp-lift)), calc(-1 * var(--cdsp-lift)));
+      --cdsp-shadow-shift: var(--cdsp-lift);
+    }
+    &:active:not(.cds--tile--disabled, [disabled]) {
+      transform: none;
+      --cdsp-shadow-shift: 0px;
+    }
+    &:focus,
+    &:focus-visible {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+.cds--tile-input:focus + .cds--tile {
+  @include px {
+    outline-width: var(--cdsp-focus-width);
+    outline-offset: calc(-1 * var(--cdsp-focus-width));
+  }
+}
+// Selected tiles: a frame at the level's border width.
+:is(.cds--tile--is-selected, .cds--tile--selectable.cds--tile--is-selected) {
+  @include px {
+    outline-width: var(--cdsp-border-width);
+    outline-offset: calc(-1 * var(--cdsp-border-width));
+  }
+}
+.cds--tile__checkmark,
+.cds--tile__chevron {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+.cds--tile--expandable {
+  @include px {
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+
+// ---------------------------------------------------------- ContainedList
+.cds--contained-list__header {
+  @include px {
+    font-family: var(--cdsp-font-label);
+    border-block-end-width: var(--cdsp-unit);
+  }
+}
+.cds--contained-list-item:not(:first-of-type) {
+  @include px {
+    &::before {
+      block-size: max(1px, calc(var(--cdsp-unit) / 2));
+    }
+  }
+}
+.cds--contained-list-item--clickable .cds--contained-list-item__content {
+  @include px {
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+
+// --------------------------------------------------------- StructuredList
+.cds--structured-list-row {
+  @include px {
+    border-block-end-width: max(1px, calc(var(--cdsp-unit) / 2));
+  }
+}
+.cds--structured-list-row--header-row {
+  @include px {
+    border-block-end-width: var(--cdsp-border-width);
+  }
+}
+.cds--structured-list-th {
+  @include px {
+    font-family: var(--cdsp-font-label);
+  }
+}
+.cds--structured-list-row--selected {
+  @include px {
+    box-shadow: inset var(--cdsp-border-width) 0 0 0 var(--cds-border-interactive);
+  }
+}

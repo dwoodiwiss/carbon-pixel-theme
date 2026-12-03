@@ -1,0 +1,146 @@
+@use '../mixins' as *;
+
+// DataTable (and its toolbar, batch actions, sorting, expansion and selection),
+// Pagination and PaginationNav.
+
+$rule: max(1px, calc(var(--cdsp-unit) / 2));
+
+.cds--data-table-container {
+  @include px {
+    box-shadow: inset 0 0 0 var(--cdsp-container-outline) var(--cds-text-primary);
+  }
+}
+.cds--data-table-header__title {
+  @include px {
+    font-family: var(--cdsp-font-heading);
+    font-weight: var(--cdsp-heading-weight);
+    font-size-adjust: var(--cdsp-heading-adjust);
+  }
+}
+.cds--data-table thead th,
+.cds--data-table th {
+  @include px {
+    font-family: var(--cdsp-font-label);
+    border-block-end: var(--cdsp-unit) solid var(--cds-border-strong);
+  }
+}
+.cds--data-table td,
+.cds--data-table tbody th {
+  @include px {
+    border-block-start-width: $rule;
+    border-block-end-width: $rule;
+  }
+}
+.cds--data-table tr {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+// Selected rows carry a pixel bar on the leading edge.
+.cds--data-table tr.cds--data-table--selected {
+  @include px {
+    box-shadow: inset var(--cdsp-border-width) 0 0 0 var(--cds-border-interactive);
+  }
+}
+.cds--table-sort {
+  @include px {
+    font-family: var(--cdsp-font-label);
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+.cds--table-sort__icon,
+.cds--table-sort__icon-unsorted,
+.cds--table-expand__svg {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+.cds--table-expand__button {
+  @include px {
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+// Expanded child rows: dithered rule instead of a hairline.
+.cds--expandable-row + tr[data-child-row] td {
+  @include px {
+    border-block-end: var(--cdsp-unit) solid var(--cds-border-subtle);
+  }
+}
+
+// Toolbar and batch actions
+.cds--table-toolbar {
+  @include px {
+    border-radius: 0;
+  }
+}
+.cds--batch-actions {
+  @include px {
+    clip-path: notch(var(--cdsp-unit));
+    font-family: var(--cdsp-font-cta);
+  }
+}
+.cds--batch-summary {
+  @include px {
+    font-family: var(--cdsp-font-label);
+  }
+}
+.cds--toolbar-action,
+.cds--toolbar-search-container-expandable .cds--search {
+  @include px {
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+
+// ------------------------------------------------------------- Pagination
+.cds--pagination {
+  @include px {
+    border-block-start-width: var(--cdsp-unit);
+    font-family: var(--cdsp-font-label);
+  }
+}
+.cds--pagination__button,
+.cds--pagination .cds--select-input {
+  @include px {
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+.cds--pagination__button {
+  @include px {
+    border-inline-start-width: $rule;
+  }
+}
+
+// ---------------------------------------------------------- PaginationNav
+.cds--pagination-nav__page {
+  @include px {
+    border-radius: 0;
+    font-family: var(--cdsp-font-label);
+    transition-timing-function: var(--cdsp-motion);
+    &::after {
+      block-size: var(--cdsp-border-width) !important;
+      transition-timing-function: var(--cdsp-motion) !important;
+    }
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+.cds--pagination-nav__page--active {
+  @include px {
+    font-family: var(--cdsp-font-cta);
+    font-weight: 400;
+  }
+}

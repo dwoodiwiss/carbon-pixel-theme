@@ -1,0 +1,156 @@
+@use '../mixins' as *;
+
+// Accordion, Breadcrumb, CodeSnippet, TreeView, OrderedList/UnorderedList.
+
+$rule: max(1px, calc(var(--cdsp-unit) / 2));
+
+// -------------------------------------------------------------- Accordion
+.cds--accordion__item {
+  @include px {
+    border-block-start-width: $rule;
+    &:last-child {
+      border-block-end-width: $rule;
+    }
+  }
+}
+.cds--accordion__heading {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+.cds--accordion__title {
+  @include px {
+    font-family: var(--cdsp-font-heading);
+    font-weight: var(--cdsp-heading-weight);
+    font-size-adjust: var(--cdsp-heading-adjust);
+  }
+}
+.cds--accordion__arrow {
+  @include px {
+    transition-timing-function: steps(2, end);
+  }
+}
+// The open item carries a pixel bar on its leading edge.
+.cds--accordion__item--active > .cds--accordion__heading {
+  @include px {
+    box-shadow: inset var(--cdsp-border-width) 0 0 0 var(--cds-border-interactive);
+  }
+}
+
+// ------------------------------------------------------------- Breadcrumb
+.cds--breadcrumb {
+  @include px {
+    font-family: var(--cdsp-font-label);
+  }
+}
+.cds--breadcrumb-item {
+  @include px {
+    &::after {
+      content: '>';
+    }
+  }
+}
+.cds--breadcrumb-item--current .cds--link {
+  @include px {
+    font-family: var(--cdsp-font-cta);
+    font-size-adjust: var(--cdsp-cta-adjust);
+  }
+}
+
+// ------------------------------------------------------------ CodeSnippet
+.cds--snippet {
+  @include px {
+    border-radius: 0;
+    box-shadow: inset 0 0 0 var(--cdsp-field-frame) var(--cds-border-strong);
+  }
+}
+.cds--snippet--inline {
+  @include px {
+    clip-path: notch(2px);
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+    }
+  }
+}
+.cds--snippet pre,
+.cds--snippet code,
+.cds--snippet--inline code {
+  @include px {
+    font-family: var(--cdsp-font-mono);
+  }
+}
+.cds--snippet-btn--expand,
+.cds--snippet .cds--copy-btn {
+  @include px {
+    font-family: var(--cdsp-font-cta);
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+// The fade at the edge of a scrolling snippet becomes a dither.
+.cds--snippet__overflow-indicator--right,
+.cds--snippet__overflow-indicator--left {
+  @include px {
+    background-image: checker(var(--cds-layer), transparent) !important;
+  }
+}
+
+// --------------------------------------------------------------- TreeView
+.cds--tree-node__label {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+.cds--tree-node--selected > .cds--tree-node__label {
+  @include px {
+    box-shadow: inset var(--cdsp-border-width) 0 0 0 var(--cds-border-interactive);
+  }
+}
+.cds--tree-node:focus > .cds--tree-node__label {
+  @include px {
+    outline-width: var(--cdsp-focus-width);
+    outline-offset: calc(-1 * var(--cdsp-focus-width));
+  }
+}
+.cds--tree-parent-node__toggle-icon {
+  @include px {
+    transition-timing-function: steps(2, end);
+  }
+}
+
+// ------------------------------------------------------------------ Lists
+// Unordered bullets become square pixels.
+.cds--list--unordered > .cds--list__item {
+  @include px {
+    &::before {
+      content: '';
+      inline-size: calc(3 * var(--cdsp-unit));
+      block-size: calc(3 * var(--cdsp-unit));
+      inset-block-start: 0.5lh;
+      transform: translateY(-50%);
+      background: currentColor;
+    }
+  }
+}
+.cds--list--nested.cds--list--unordered > .cds--list__item,
+.cds--list--unordered .cds--list--unordered > .cds--list__item {
+  @include px {
+    &::before {
+      background: transparent;
+      box-shadow: inset 0 0 0 var(--cdsp-unit) currentColor;
+    }
+  }
+}
+.cds--list--ordered > .cds--list__item {
+  @include px {
+    &::before {
+      font-family: var(--cdsp-font-label);
+    }
+  }
+}
