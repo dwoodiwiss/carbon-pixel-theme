@@ -48,3 +48,10 @@ Calls made while building, for review. Each one is easy to change.
   Its focus ring moves from the track to the whole toggle, because the stepped track clips outlines.
 - **Toggle "off" tracks are dithered** in Dither and Bitmap levels.
 - **Slider thumbs are square** with a notch; the track is thicker and dithered where dithering is on.
+- **Floating surfaces** (menus, list-box menus, overflow menus, calendars, popovers, toasts, modals) swap
+  Carbon's blurred shadow for a hard offset shadow. It's solid rather than dithered, because a dithered
+  shadow needs a pseudo-element that scrolling menus would clip.
+- **Highlighted menu rows** get a pixel bar on the leading edge.
+- **Selected tabs** use the pixel CTA font and a thicker bar; contained tabs get notched top corners.
+- **ContentSwitcher** loses its rounded ends (notched instead) and uses the CTA font.
+- **Calendar:** square day cells, notched selected day, dithered range band, square "today" pixel.

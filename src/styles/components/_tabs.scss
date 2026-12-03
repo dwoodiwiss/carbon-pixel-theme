@@ -1,0 +1,86 @@
+@use '../mixins' as *;
+
+// Tabs and ContentSwitcher.
+
+// Line tabs: thicker selected bar (one unit more than Carbon) and stepped motion.
+.cds--tabs .cds--tabs__nav-item,
+.cds--tabs .cds--tabs__nav-link {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+.cds--tabs:not(.cds--tabs--contained) .cds--tabs__nav-item {
+  @include px {
+    border-block-end-width: var(--cdsp-border-width);
+  }
+}
+.cds--tabs:not(.cds--tabs--contained) .cds--tabs__nav-item--selected {
+  @include px {
+    border-block-end-width: calc(var(--cdsp-border-width) + var(--cdsp-unit));
+  }
+}
+.cds--tabs .cds--tabs__nav-item:focus,
+.cds--tabs .cds--tabs__nav-link:focus {
+  @include px {
+    outline-width: var(--cdsp-focus-width);
+    outline-offset: calc(-1 * var(--cdsp-focus-width));
+  }
+}
+// Selected tab labels use the pixel CTA face, so the active tab reads at a glance.
+.cds--tabs__nav-item--selected .cds--tabs__nav-item-label,
+.cds--tabs__nav-item--selected.cds--tabs__nav-link {
+  @include px {
+    font-family: var(--cdsp-font-cta);
+    font-size-adjust: var(--cdsp-cta-adjust);
+  }
+}
+// Contained tabs: notched top corners on the selected tab, dithered idle tabs.
+.cds--tabs--contained .cds--tabs__nav-item {
+  @include px {
+    box-shadow: none;
+  }
+}
+.cds--tabs--contained .cds--tabs__nav-item--selected {
+  @include px {
+    clip-path: polygon(
+      var(--cdsp-unit) 0, calc(100% - var(--cdsp-unit)) 0, calc(100% - var(--cdsp-unit)) var(--cdsp-unit),
+      100% var(--cdsp-unit), 100% 100%, 0 100%, 0 var(--cdsp-unit), var(--cdsp-unit) var(--cdsp-unit)
+    );
+    box-shadow: inset 0 calc(var(--cdsp-border-width) + var(--cdsp-unit)) 0 0 var(--cds-border-interactive) !important;
+  }
+}
+
+// ContentSwitcher: square buttons with the pixel CTA font; the outer
+// corners are notched instead of rounded.
+.cds--content-switcher {
+  @include px {
+    clip-path: notch(var(--cdsp-unit));
+  }
+}
+.cds--content-switcher-btn {
+  @include px {
+    border-radius: 0 !important;
+    font-family: var(--cdsp-font-cta);
+    font-size-adjust: var(--cdsp-cta-adjust);
+    transition-timing-function: var(--cdsp-motion);
+
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+    }
+  }
+}
+.cds--content-switcher:not(.cds--content-switcher--icon-only) .cds--content-switcher-btn {
+  @include px {
+    &:first-child {
+      box-shadow: inset var(--cdsp-unit) 0 0 0 var(--cds-border-inverse);
+    }
+    &:last-child {
+      box-shadow: inset calc(-1 * var(--cdsp-unit)) 0 0 0 var(--cds-border-inverse);
+    }
+  }
+}
+.cds--content-switcher-btn {
+  @include px {
+    border-block-width: var(--cdsp-unit);
+  }
+}

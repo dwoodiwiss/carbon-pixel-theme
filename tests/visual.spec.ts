@@ -21,11 +21,13 @@ for (const story of stories) {
         await page.goto(`/iframe.html?id=${story.id}&viewMode=story&globals=pixelLevel:${level};carbonTheme:${theme}`);
         await page.waitForSelector('#storybook-root > *', { state: 'attached' });
         await page.evaluate(() => document.fonts.ready);
+        // Give play functions (which open menus) time to finish.
+        await page.waitForTimeout(400);
         await page.waitForFunction(
           ([l]) => document.documentElement.getAttribute('data-pixel-level') === l,
           [level],
         );
-        await expect(page.locator('#storybook-root')).toHaveScreenshot(`${story.id}--${level}--${theme}.png`);
+        await expect(page).toHaveScreenshot(`${story.id}--${level}--${theme}.png`, { fullPage: true });
       });
     }
   }

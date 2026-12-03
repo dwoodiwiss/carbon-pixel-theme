@@ -1,0 +1,60 @@
+@use '../mixins' as *;
+
+// DatePicker calendar (Carbon's flatpickr skin) and TimePicker.
+
+.flatpickr-calendar {
+  @include px {
+    font-family: var(--cdsp-font-body);
+  }
+}
+.flatpickr-current-month,
+.cur-month {
+  @include px {
+    font-family: var(--cdsp-font-heading);
+    font-weight: var(--cdsp-heading-weight);
+    font-size-adjust: var(--cdsp-heading-adjust);
+  }
+}
+.flatpickr-day {
+  @include px {
+    border-radius: 0;
+    transition-timing-function: var(--cdsp-motion);
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+// Selected day: notched square.
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+  @include px {
+    clip-path: notch(var(--cdsp-unit));
+  }
+}
+// Range in between: dithered band.
+.flatpickr-day.inRange {
+  @include px {
+    background: dither(var(--cds-highlight));
+    box-shadow: none;
+  }
+}
+// Today marker: a square pixel instead of a dot.
+.flatpickr-day.today {
+  @include px {
+    &::after {
+      border-radius: 0;
+      inline-size: calc(2 * var(--cdsp-unit));
+      block-size: calc(2 * var(--cdsp-unit));
+    }
+  }
+}
+.flatpickr-prev-month,
+.flatpickr-next-month {
+  @include px {
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+    }
+  }
+}

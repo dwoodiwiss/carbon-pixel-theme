@@ -1,0 +1,122 @@
+@use '../mixins' as *;
+
+// Surfaces that float above the page: menus, list-box menus, overflow menus,
+// calendars, popovers, tooltips, toasts and modals.
+// Carbon's soft blur becomes a hard offset shadow, and at Bitmap density the
+// surface gets an outline so it stands off the page without a blur.
+// (Dithered shadows need a pseudo-element, which a scrolling menu would clip,
+// so floating surfaces use a solid offset shadow.)
+
+$floating: '.cds--list-box__menu, .cds--menu, .cds--overflow-menu-options, .cds--date-picker__calendar, .flatpickr-calendar, .cds--popover--drop-shadow .cds--popover-content, .cds--toast-notification, .cds--modal-container, .cds--header-panel--expanded, .cds--side-panel__container';
+
+:is(#{$floating}) {
+  @include px {
+    border-radius: 0;
+    box-shadow: var(--cdsp-shadow-offset) var(--cdsp-shadow-offset) 0 0 var(--cdsp-shadow-color, var(--cds-shadow));
+    outline: var(--cdsp-field-frame) solid var(--cds-border-strong);
+    outline-offset: calc(-1 * var(--cdsp-field-frame));
+  }
+}
+
+// ----------------------------------------------------- List-box menu items
+.cds--list-box__menu-item {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+.cds--list-box__menu-item__option {
+  @include px {
+    border-block-start-width: max(1px, calc(var(--cdsp-unit) / 2));
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+// The highlighted row carries a pixel bar on its leading edge.
+.cds--list-box__menu-item--highlighted,
+.cds--list-box__menu-item:hover {
+  @include px {
+    box-shadow: inset var(--cdsp-border-width) 0 0 0 var(--cds-border-interactive);
+  }
+}
+.cds--list-box__menu-item--active {
+  @include px {
+    box-shadow: inset var(--cdsp-border-width) 0 0 0 var(--cds-border-interactive);
+  }
+}
+.cds--list-box__menu-item:focus,
+.cds--list-box__menu-item__option:focus {
+  @include px {
+    outline-width: var(--cdsp-focus-width);
+    outline-offset: calc(-1 * var(--cdsp-focus-width));
+  }
+}
+// Selected-count pill on MultiSelect: stepped pill like tags.
+.cds--list-box__selection,
+.cds--tag--filter.cds--list-box__selection {
+  @include px {
+    border-radius: 0;
+    clip-path: pill(2px);
+  }
+}
+.cds--list-box__menu-icon,
+.cds--list-box__selection {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+
+// ------------------------------------------------------------------- Menu
+.cds--menu-item {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+    &:focus,
+    &.cds--menu-item--focused {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+.cds--menu-item-divider {
+  @include px {
+    block-size: var(--cdsp-unit);
+  }
+}
+
+// ---------------------------------------------------------- OverflowMenu
+// The tab that joins the menu to its trigger stays square.
+.cds--overflow-menu-options__btn {
+  @include px {
+    transition-timing-function: var(--cdsp-motion);
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+.cds--overflow-menu--divider {
+  @include px {
+    border-block-start-width: var(--cdsp-unit);
+  }
+}
+.cds--overflow-menu,
+.cds--overflow-menu__trigger {
+  @include px {
+    border-radius: 0;
+    &:focus {
+      outline-width: var(--cdsp-focus-width);
+      outline-offset: calc(-1 * var(--cdsp-focus-width));
+    }
+  }
+}
+
+// -------------------------------------------------- MenuButton/ComboButton
+.cds--menu-button__trigger,
+.cds--combo-button__container .cds--btn {
+  @include px {
+    clip-path: none;
+  }
+}
+.cds--combo-button__container {
+  @include px {
+    clip-path: notch();
+  }
+}
