@@ -1,0 +1,9 @@
+node_modules/
+dist/
+storybook-static/
+gallery-dist/
+test-results/
+playwright-report/
+tests/__screenshots__/local/
+*.log
+.DS_Store
