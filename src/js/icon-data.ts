@@ -5,7 +5,12 @@
  *
  * This file is the single source: `npm run build:icons` generates the Sass
  * copy used to swap the icons inside Carbon's own components.
+ *
+ * Hand-drawn batches live in ./icons/ and are spread in at the end, so they
+ * win over any generated drawing with the same name.
  */
+import { STATUS_FEEDBACK_ICONS } from './icons/status-feedback.js';
+
 const base: Record<string, string[]> = {
   'chevron-down': ['........', '........', '#......#', '##....##', '.##..##.', '..####..', '...##...', '........'],
   close: ['##....##', '###..###', '.######.', '..####..', '..####..', '.######.', '###..###', '##....##'],
@@ -52,6 +57,7 @@ export const PIXEL_ICON_DATA: Record<string, string[]> = {
   'chevron-right': flipX(rotate(base['chevron-down'])),
   'arrow-left': flipX(base['arrow-right']),
   'arrow-down': flipY(base['arrow-up']),
+  ...STATUS_FEEDBACK_ICONS,
 };
 
 /** SVG path for a grid, one 1×1 square per ink cell, merged along rows. */
