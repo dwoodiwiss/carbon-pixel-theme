@@ -49,6 +49,7 @@ const flipY = (rows: string[]) => [...rows].reverse();
 
 const core: Record<string, string[]> = {
   ...base,
+  ...DATA_CHARTS_ICONS,
   'chevron-up': flipY(base['chevron-down']),
   'chevron-left': rotate(base['chevron-down']),
   'chevron-right': flipX(rotate(base['chevron-down'])),
