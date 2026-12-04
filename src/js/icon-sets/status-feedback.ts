@@ -4,6 +4,9 @@
  *
  * Small helpers build the status badges and slashes that Carbon puts on
  * these icons, so every variant shares one drawing of the badge.
+ *
+ * Skipped because another batch draws them: close-outline, subtract-alt,
+ * locked, unlocked, star, star-filled, flag, flag-filled.
  */
 type Grid = string[];
 
@@ -50,7 +53,7 @@ const thumbUp: Grid = ['...#....', '...##...', '...#.###', '##.#...#', '##.#...#
 const thumbUpFilled: Grid = ['...#....', '...##...', '...#####', '##.#####', '##.#####', '##.#####', '##.#####', '##.####.'];
 const starFilled: Grid = ['...##...', '..####..', '########', '.######.', '..####..', '.######.', '.##..##.', '##....##'];
 
-export const STATUS_FEEDBACK_ICONS: Record<string, Grid> = {
+export const STATUS_FEEDBACK: Record<string, Grid> = {
   // Warning family
   warning: ['..####..', '.#.##.#.', '#..##..#', '#..##..#', '#......#', '#..##..#', '.#....#.', '..####..'],
   'warning-alt': ['...##...', '..#..#..', '..#..#..', '.#.##.#.', '.#.##.#.', '#......#', '#..##..#', '########'],
@@ -70,7 +73,6 @@ export const STATUS_FEEDBACK_ICONS: Record<string, Grid> = {
   misuse: xFilled,
   'misuse-outline': xOutline,
   'close-filled': xFilled,
-  'close-outline': xOutline,
 
   // Information
   information: ['..####..', '.#.##.#.', '#......#', '#.###..#', '#..##..#', '#.####.#', '.#....#.', '..####..'],
@@ -99,11 +101,7 @@ export const STATUS_FEEDBACK_ICONS: Record<string, Grid> = {
   'undefined-filled': ['...##...', '..####..', '.######.', '##....##', '##....##', '.######.', '..####..', '...##...'],
   'circle-dash': ['...##...', '.#....#.', '#......#', '........', '........', '#......#', '.#....#.', '...##...'],
   'circle-filled': ['..####..', '.#....#.', '#..##..#', '#.####.#', '#.####.#', '#..##..#', '.#....#.', '..####..'],
-  'subtract-alt': ['..####..', '.#....#.', '#......#', '#.####.#', '#.####.#', '#......#', '.#....#.', '..####..'],
 
-  // Locks
-  locked: ['..####..', '.#....#.', '.#....#.', '########', '#......#', '#..##..#', '#......#', '########'],
-  unlocked: ['.####...', '#....#..', '#.......', '########', '#......#', '#..##..#', '#......#', '########'],
 
   // Notifications
   'notification-new': ['...#.##.', '..###..#', '.#####..', '.######.', '.######.', '########', '........', '...##...'],
@@ -124,9 +122,5 @@ export const STATUS_FEEDBACK_ICONS: Record<string, Grid> = {
   'face-satisfied': ['..####..', '.#....#.', '#.#..#.#', '#......#', '#.#..#.#', '#..##..#', '.#....#.', '..####..'],
   'face-neutral': ['..####..', '.#....#.', '#.#..#.#', '#......#', '#......#', '#.####.#', '.#....#.', '..####..'],
   'face-dissatisfied': ['..####..', '.#....#.', '#.#..#.#', '#......#', '#..##..#', '#.#..#.#', '.#....#.', '..####..'],
-  star: ['...##...', '..#..#..', '###..###', '.#....#.', '..#..#..', '.#....#.', '.#.##.#.', '##....##'],
-  'star-filled': starFilled,
   'star-half': leftHalf(starFilled),
-  flag: ['#######.', '#....#..', '#...#...', '#....#..', '#######.', '#.......', '#.......', '#.......'],
-  'flag-filled': ['#######.', '######..', '#####...', '######..', '#######.', '#.......', '#.......', '#.......'],
 };

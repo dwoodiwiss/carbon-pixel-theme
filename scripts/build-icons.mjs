@@ -1,19 +1,19 @@
 // Generates src/styles/_icon-data.scss from src/js/icon-data.ts so the CSS
 // that swaps Carbon's internal icons uses the same drawings as <PixelIcon>.
 // Needs Node 22.18+ (TypeScript type stripping).
-import { writeFileSync } from 'node:fs';
-import { register } from 'node:module';
-// The TypeScript sources import each other with '.js' extensions; map those
-// to the '.ts' files when loading them straight from src.
-register(
-  'data:text/javascript,' +
-    encodeURIComponent(`export async function resolve(s, c, next) {
-      try { return await next(s, c); } catch (e) {
-        if (s.startsWith('.') && s.endsWith('.js')) return next(s.slice(0, -3) + '.ts', c);
-        throw e;
-      }
-    }`),
-);
+import { writeFileSync, existsSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+import { fileURLToPath } from 'node:url';
+// Source files import siblings as './x.js' (for tsc); point those at the .ts files.
+registerHooks({
+  resolve(spec, ctx, next) {
+    if (spec.startsWith('.') && spec.endsWith('.js') && ctx.parentURL) {
+      const ts = new URL(spec.replace(/\.js$/, '.ts'), ctx.parentURL);
+      if (existsSync(fileURLToPath(ts))) return next(ts.href, ctx);
+    }
+    return next(spec, ctx);
+  },
+});
 const { PIXEL_ICON_DATA } = await import('../src/js/icon-data.ts');
 const entries = Object.entries(PIXEL_ICON_DATA)
   .map(([name, rows]) => `  '${name}': (${rows.map((r) => `'${r}'`).join(', ')}),`)

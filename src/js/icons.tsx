@@ -39,8 +39,7 @@ export const PixelIcon = forwardRef<SVGSVGElement, PixelIconProps>(function Pixe
 });
 
 type NamedProps = Omit<PixelIconProps, 'name'>;
-/** Builds a named icon component (used by the batch files in ./icons/). */
-export const named = (name: string, display: string) => {
+const named = (name: string, display: string) => {
   const C = forwardRef<SVGSVGElement, NamedProps>((props, ref) => createElement(PixelIcon, { ...props, name, ref }));
   C.displayName = display;
   return C;

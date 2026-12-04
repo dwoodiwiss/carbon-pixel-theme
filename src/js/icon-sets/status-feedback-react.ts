@@ -1,5 +1,13 @@
-// Named exports for the status and feedback icons, matching @carbon/icons-react.
-import { named } from '../icons.js';
+// Named exports for the "Status and feedback" pixel icons, matching @carbon/icons-react names.
+import { forwardRef, createElement } from 'react';
+import { PixelIcon, type PixelIconProps } from '../icons.js';
+
+type NamedProps = Omit<PixelIconProps, 'name'>;
+const named = (name: string, display: string) => {
+  const C = forwardRef<SVGSVGElement, NamedProps>((props, ref) => createElement(PixelIcon, { ...props, name, ref }));
+  C.displayName = display;
+  return C;
+};
 
 export const CheckmarkFilledError = named('checkmark-filled-error', 'CheckmarkFilledError');
 export const CheckmarkFilledWarning = named('checkmark-filled-warning', 'CheckmarkFilledWarning');
@@ -9,14 +17,11 @@ export const CheckmarkOutlineWarning = named('checkmark-outline-warning', 'Check
 export const CircleDash = named('circle-dash', 'CircleDash');
 export const CircleFilled = named('circle-filled', 'CircleFilled');
 export const CloseFilled = named('close-filled', 'CloseFilled');
-export const CloseOutline = named('close-outline', 'CloseOutline');
 export const Error = named('error', 'Error');
 export const ErrorOutline = named('error-outline', 'ErrorOutline');
 export const FaceDissatisfied = named('face-dissatisfied', 'FaceDissatisfied');
 export const FaceNeutral = named('face-neutral', 'FaceNeutral');
 export const FaceSatisfied = named('face-satisfied', 'FaceSatisfied');
-export const Flag = named('flag', 'Flag');
-export const FlagFilled = named('flag-filled', 'FlagFilled');
 export const HelpFilled = named('help-filled', 'HelpFilled');
 export const InProgress = named('in-progress', 'InProgress');
 export const InProgressError = named('in-progress-error', 'InProgressError');
@@ -29,7 +34,6 @@ export const Information = named('information', 'Information');
 export const InformationDisabled = named('information-disabled', 'InformationDisabled');
 export const InformationSquare = named('information-square', 'InformationSquare');
 export const InformationSquareFilled = named('information-square-filled', 'InformationSquareFilled');
-export const Locked = named('locked', 'Locked');
 export const Misuse = named('misuse', 'Misuse');
 export const MisuseOutline = named('misuse-outline', 'MisuseOutline');
 export const NotificationFilled = named('notification-filled', 'NotificationFilled');
@@ -38,10 +42,7 @@ export const NotificationOff = named('notification-off', 'NotificationOff');
 export const NotificationOffFilled = named('notification-off-filled', 'NotificationOffFilled');
 export const Pending = named('pending', 'Pending');
 export const PendingFilled = named('pending-filled', 'PendingFilled');
-export const Star = named('star', 'Star');
-export const StarFilled = named('star-filled', 'StarFilled');
 export const StarHalf = named('star-half', 'StarHalf');
-export const SubtractAlt = named('subtract-alt', 'SubtractAlt');
 export const ThumbsDown = named('thumbs-down', 'ThumbsDown');
 export const ThumbsDownFilled = named('thumbs-down-filled', 'ThumbsDownFilled');
 export const ThumbsUp = named('thumbs-up', 'ThumbsUp');
@@ -50,7 +51,6 @@ export const Undefined = named('undefined', 'Undefined');
 export const UndefinedFilled = named('undefined-filled', 'UndefinedFilled');
 export const Unknown = named('unknown', 'Unknown');
 export const UnknownFilled = named('unknown-filled', 'UnknownFilled');
-export const Unlocked = named('unlocked', 'Unlocked');
 export const Warning = named('warning', 'Warning');
 export const WarningAlt = named('warning-alt', 'WarningAlt');
 export const WarningAltFilled = named('warning-alt-filled', 'WarningAltFilled');
