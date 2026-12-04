@@ -173,10 +173,11 @@ npm run test:visual        # screenshot tests (writes to tests/__screenshots__/l
 npm run build              # dist/carbon-pixel.css and dist/js
 ```
 
-Screenshot tests capture every story tagged `visual` at every level, on White and G100. CI owns the
-baselines in `tests/__screenshots__/ci`: new stories get their first baseline recorded automatically, and
-an intentional visual change is accepted by running the CI workflow manually with **update screenshots**
-ticked.
+Screenshot tests capture every story tagged `visual` at every level, on White and G100. The baselines in
+`tests/__screenshots__/baseline` are recorded on Linux and committed. There is no GitHub Actions workflow,
+so nothing runs on GitHub: run `npm run test:visual` yourself, or ask Claude to run it in its cloud session.
+On a Mac, fonts render slightly differently, so use `SNAPSHOTS=local npm run test:visual` to compare
+against your own git-ignored copies.
 
 ## Preview and decisions
 

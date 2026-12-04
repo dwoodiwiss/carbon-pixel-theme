@@ -17,5 +17,7 @@ export default defineConfig({
   root: 'gallery',
   base: './',
   plugins: [react(), escapeReplacementChar],
+  // Same alias as Storybook: @carbon/ibm-products imports '@carbon/react/icons'.
+  resolve: { alias: { '@carbon/react/icons': '@carbon/icons-react' } },
   build: { outDir: '../gallery-dist', emptyOutDir: true, assetsInlineLimit: 0 },
 });

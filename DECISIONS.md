@@ -33,8 +33,9 @@ Calls made while building, for review. Each one is easy to change.
 - It always looks pixel, even when the page is set to Off, so it's recognisable.
 
 ## Testing and preview
-- **Screenshot baselines are owned by CI** (Playwright Docker image), and new stories record their first
-  baseline automatically. Local runs write to a git-ignored folder.
+- **No GitHub Actions.** Darren asked (2026-12-04) for nothing to run on GitHub-hosted runners, so the
+  workflow was deleted. Builds and screenshot tests run in Claude's own cloud session, and the baselines
+  recorded there are committed to `tests/__screenshots__/baseline`.
 - **Screenshots cover Off, the four levels, on White and G100** (not G10/G90), to keep the count manageable.
 - **Plex is self-hosted in previews and tests** so they never depend on IBM's font CDN.
 - **The preview gallery is built from the Storybook stories** tagged `visual`, so there's one source of truth.

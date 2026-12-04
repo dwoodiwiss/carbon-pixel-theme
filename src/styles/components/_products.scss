@@ -1,0 +1,428 @@
+@use '../mixins' as *;
+
+// AI label, Page header, Chat button (from @carbon/react) and Side panel,
+// Tearsheet, Coachmark (from @carbon/ibm-products, classes prefixed c4p--).
+
+/// Carbon's AI "aura" is a soft gradient rising from the bottom edge. The pixel
+/// version is posterised: a solid band, a dithered band (solid in Block), then
+/// the plain surface.
+@function ai-aura($base, $aura: var(--cds-ai-aura-start), $solid: 12%, $fade: 32%) {
+  @return linear-gradient(to top, transparent 0 #{$fade}, #{$base} #{$fade}),
+    linear-gradient(to top, #{$aura} 0 #{$solid}, transparent #{$solid}),
+    dither($aura),
+    #{$base};
+}
+
+/// The same, for fields, where Carbon uses a thinner, fainter aura.
+@function ai-field-aura() {
+  @return linear-gradient(to top, transparent 0 40%, var(--cdsp-field-bg, transparent) 40%),
+    linear-gradient(to top, var(--cds-ai-aura-start-sm) 0 16%, transparent 16%),
+    dither(var(--cds-ai-aura-start-sm));
+}
+
+// --------------------------------------------------------------- AI label
+.cds--ai-label__button,
+.cds--slug__button {
+  @include px {
+    border-radius: 0;
+    border-width: max(1px, calc(var(--cdsp-border-width) / 2));
+    clip-path: notch(1px);
+    font-family: var(--cdsp-font-cta);
+    font-size-adjust: var(--cdsp-cta-adjust, none);
+    transition-timing-function: var(--cdsp-motion);
+  }
+}
+// The larger sizes have room for the level's full border and notch.
+.cds--ai-label__button:is(.cds--ai-label__button--md, .cds--ai-label__button--lg, .cds--ai-label__button--xl) {
+  @include px {
+    border-width: var(--cdsp-border-width);
+    clip-path: notch(var(--cdsp-unit));
+  }
+}
+.cds--ai-label .cds--ai-label__button:focus {
+  @include px {
+    @include focus-ring;
+    box-shadow: none;
+  }
+}
+.cds--ai-label .cds--ai-label__button--inline {
+  @include px {
+    clip-path: none;
+  }
+}
+// The dot before "AI" in the inline variant becomes one square pixel.
+.cds--ai-label__button--inline .cds--ai-label__text {
+  @include px {
+    &::before {
+      border-radius: 0;
+      inline-size: var(--cdsp-unit);
+      block-size: var(--cdsp-unit);
+      transform: translateY(-50%) scale(2);
+    }
+  }
+}
+
+// The explanation callout: square, framed in the AI border colour, posterised aura.
+.cds--ai-label .cds--ai-label-content,
+.cds--slug .cds--slug-content {
+  @include px {
+    border-radius: 0;
+    border: var(--cdsp-border-width) solid var(--cds-ai-border-strong);
+    background: ai-aura(var(--cds-ai-popover-background));
+    box-shadow: none;
+    font-family: var(--cdsp-font-body);
+  }
+}
+.cds--ai-label .cds--ai-label-content :is(h1, h2, h3, h4) {
+  @include px {
+    font-family: var(--cdsp-font-heading);
+    font-weight: var(--cdsp-heading-weight);
+    font-size-adjust: var(--cdsp-heading-adjust);
+  }
+}
+.cds--ai-label .cds--ai-label-actions {
+  @include px {
+    border-radius: 0;
+    backdrop-filter: none;
+    background: var(--cds-ai-popover-background);
+    border-block-start: var(--cdsp-unit) solid var(--cds-ai-border-strong);
+  }
+}
+.cds--ai-label .cds--ai-label-actions .cds--btn--primary {
+  @include px {
+    border-radius: 0;
+  }
+}
+// Carbon's curved AI caret becomes the same stepped caret every popover uses.
+.cds--ai-label > .cds--toggletip > .cds--popover > .cds--popover-caret {
+  @include px {
+    background: var(--cds-ai-border-strong);
+    clip-path: polygon(
+      0 0, 100% 0, 100% 34%, 83% 34%, 83% 67%, 66% 67%, 66% 100%, 34% 100%, 34% 67%, 17% 67%, 17% 34%, 0 34%
+    );
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+}
+
+// Tiles, modals and side panels that carry an AI label.
+.cds--tile--decorator:has(.cds--ai-label).cds--tile,
+.cds--tile--slug.cds--tile {
+  @include px {
+    border: var(--cdsp-border-width) solid var(--cds-ai-border-strong);
+    background: ai-aura(var(--cds-layer));
+    box-shadow: none;
+  }
+}
+.cds--modal--decorator:has(.cds--ai-label) .cds--modal-container,
+.cds--modal--slug .cds--modal-container {
+  @include px {
+    border: var(--cdsp-border-width) solid var(--cds-ai-border-strong);
+    background: ai-aura(var(--cds-layer), var(--cds-ai-aura-start), 6%, 18%);
+  }
+}
+
+// Fields with an AI label: posterised aura and a stronger bottom rule.
+:is(
+  .cds--text-input__field-wrapper--decorator .cds--text-input,
+  .cds--text-area__wrapper--decorator .cds--text-area,
+  .cds--select--decorator .cds--select-input,
+  .cds--number__input-wrapper--decorator input[type='number'],
+  .cds--date-picker-input__wrapper--decorator .cds--date-picker__input,
+  .cds--list-box__wrapper--decorator .cds--list-box
+):has(~ * .cds--ai-label, .cds--ai-label) {
+  @include px {
+    background-image: ai-field-aura();
+    border-block-end-width: var(--cdsp-border-width);
+  }
+}
+
+// AI rows in data tables: a hard band at the start of the row, not a fade.
+tr.cds--data-table--ai-label-row,
+tr.cds--data-table--slug-row {
+  @include px {
+    background: linear-gradient(to right, var(--cds-ai-aura-start-sm) 0 var(--cdsp-notch), transparent var(--cdsp-notch));
+    box-shadow: inset var(--cdsp-unit) 0 var(--cds-ai-border-strong);
+  }
+}
+
+// ------------------------------------------------------------ Chat button
+// Carbon's rounded pill becomes the stepped pixel pill used for tags.
+.cds--chat-btn {
+  @include px {
+    border-radius: 0;
+    clip-path: pill(var(--cdsp-knob-step));
+  }
+}
+// Outlined chat buttons use a single-pixel notch so their frame stays closed.
+.cds--chat-btn:is(.cds--chat-btn--quick-action, .cds--btn--tertiary) {
+  @include px {
+    clip-path: notch(var(--cdsp-unit));
+  }
+}
+.cds--chat-btn.cds--btn--tertiary {
+  @include px {
+    border: 0;
+    box-shadow: inset 0 0 0 var(--cdsp-border-width) var(--cds-button-tertiary);
+  }
+}
+.cds--chat-btn--quick-action {
+  @include px {
+    border: 0;
+    box-shadow: inset 0 0 0 var(--cdsp-border-width) var(--cds-chat-button);
+    &:hover:not(:active, [disabled]),
+    &:active {
+      box-shadow: none;
+      background: dither(var(--cds-chat-button-hover));
+    }
+    &[disabled] {
+      box-shadow: inset 0 0 0 var(--cdsp-border-width) var(--cds-button-disabled);
+    }
+  }
+}
+.cds--chat-btn--quick-action--selected {
+  @include px {
+    box-shadow: none;
+    background: dither(var(--cds-chat-button-selected));
+  }
+}
+.cds--chat-btn--quick-action.cds--btn--ghost:focus {
+  @include px {
+    box-shadow: inset 0 0 0 var(--cdsp-focus-width) var(--cds-focus);
+  }
+}
+
+// ------------------------------------------------------------ Page header
+.cds--page-header__breadcrumb-bar-border,
+.cds--page-header__breadcrumb-bar {
+  @include px {
+    border-block-end-width: var(--cdsp-unit);
+  }
+}
+.cds--page-header__content__title {
+  @include px {
+    font-family: var(--cdsp-font-heading);
+    font-weight: var(--cdsp-heading-weight);
+    font-size-adjust: var(--cdsp-heading-adjust);
+  }
+}
+.cds--page-header__content__subtitle {
+  @include px {
+    font-family: var(--cdsp-font-label);
+  }
+}
+.cds--page-header__content__body {
+  @include px {
+    font-family: var(--cdsp-font-body);
+  }
+}
+// A full-width pixel rule under the tab bar, dithered where the level dithers.
+.cds--page-header__tab-bar {
+  @include px {
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      block-size: var(--cdsp-unit);
+      background: dither(var(--cds-border-subtle-01));
+      pointer-events: none;
+    }
+  }
+}
+.cds--page-header__breadcrumb-container {
+  @include px {
+    font-family: var(--cdsp-font-label);
+  }
+}
+
+// ----------------------------------------------------- Side panel (c4p)
+.c4p--side-panel__overlay {
+  @include px {
+    background: dither(var(--cds-overlay));
+    animation-timing-function: var(--cdsp-motion);
+  }
+}
+.c4p--side-panel {
+  @include px {
+    box-shadow: none;
+    animation-timing-function: var(--cdsp-motion) !important;
+  }
+}
+// A thick pixel edge on the side that faces the page.
+.c4p--side-panel.c4p--side-panel--right-placement {
+  @include px {
+    border-inline-start: var(--cdsp-border-width) solid var(--cds-border-strong-01);
+  }
+}
+.c4p--side-panel.c4p--side-panel--left-placement {
+  @include px {
+    border-inline-end: var(--cdsp-border-width) solid var(--cds-border-strong-01);
+  }
+}
+.c4p--side-panel .c4p--side-panel__title-text,
+.c4p--side-panel .c4p--side-panel__collapsed-title-text {
+  @include px {
+    font-family: var(--cdsp-font-heading);
+    font-weight: var(--cdsp-heading-weight);
+    font-size-adjust: var(--cdsp-heading-adjust);
+  }
+}
+.c4p--side-panel .c4p--side-panel__label-text {
+  @include px {
+    font-family: var(--cdsp-font-label);
+  }
+}
+.c4p--side-panel .c4p--side-panel__subtitle-text {
+  @include px {
+    font-family: var(--cdsp-font-body);
+  }
+}
+.c4p--side-panel .c4p--side-panel__header {
+  @include px {
+    &::before {
+      block-size: var(--cdsp-unit);
+    }
+  }
+}
+.c4p--side-panel .c4p--side-panel__actions-container {
+  @include px {
+    border-block-start: var(--cdsp-unit) solid var(--cds-border-subtle-01);
+  }
+}
+.c4p--side-panel .cds--btn.c4p--side-panel__close-button,
+.c4p--side-panel .cds--btn.c4p--side-panel__navigation-back-button {
+  @include px {
+    &:focus {
+      @include focus-ring;
+      box-shadow: none;
+    }
+  }
+}
+
+// ------------------------------------------------------ Tearsheet (c4p)
+// The scrim is drawn by ::before with --overlay-color; dither it.
+.c4p--tearsheet.c4p--tearsheet {
+  @include px {
+    &::before {
+      background: dither(var(--overlay-color, var(--cds-overlay)));
+    }
+  }
+}
+.c4p--tearsheet .c4p--tearsheet__container {
+  @include px {
+    border-radius: 0;
+    outline: var(--cdsp-container-outline, 0) solid var(--cds-border-strong-01);
+  }
+}
+.c4p--tearsheet .c4p--tearsheet__header {
+  @include px {
+    border-block-end-width: var(--cdsp-unit);
+  }
+}
+.c4p--tearsheet .c4p--tearsheet__heading {
+  @include px {
+    font-family: var(--cdsp-font-heading);
+    font-weight: var(--cdsp-heading-weight);
+    font-size-adjust: var(--cdsp-heading-adjust);
+  }
+}
+.c4p--tearsheet .c4p--tearsheet__header-description {
+  @include px {
+    font-family: var(--cdsp-font-body);
+  }
+}
+.c4p--tearsheet .c4p--tearsheet__influencer {
+  @include px {
+    border-inline-width: var(--cdsp-unit);
+  }
+}
+.c4p--tearsheet .c4p--tearsheet__buttons {
+  @include px {
+    border-block-start-width: var(--cdsp-unit);
+  }
+}
+
+// ------------------------------------------------------ Coachmark (c4p)
+// The round, rippling beacon becomes a pixel dot inside a blinking pixel ring.
+$beacon-ring: (
+  '..####..',
+  '.#....#.',
+  '#......#',
+  '#......#',
+  '#......#',
+  '#......#',
+  '.#....#.',
+  '..####..',
+);
+@keyframes cdsp-beacon-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.c4p--coachmark-beacon .c4p--coachmark-beacon__target {
+  @include px {
+    position: relative;
+    border-radius: 0;
+    svg {
+      visibility: hidden;
+    }
+    &::before {
+      content: '';
+      position: absolute;
+      inset: var(--cdsp-unit);
+      display: block;
+      background: var(--cds-support-info);
+      @include pixel-mask($beacon-ring);
+      animation: cdsp-beacon-blink 1.2s steps(1) infinite;
+    }
+    &[aria-expanded='true']::before {
+      animation: none;
+    }
+    &:focus {
+      @include focus-ring;
+    }
+    &:focus::before {
+      border-radius: 0;
+      box-shadow: none;
+      inline-size: auto;
+      block-size: auto;
+      inset: var(--cdsp-unit);
+    }
+  }
+}
+.c4p--coachmark-beacon-default .c4p--coachmark-beacon__target {
+  @include px {
+    &::after {
+      border-radius: 0;
+      background-color: var(--cds-support-info);
+      clip-path: notch(2px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c4p--coachmark-beacon .c4p--coachmark-beacon__target::before {
+    animation: none;
+  }
+}
+.c4p--coachmark__next .cds--popover-content {
+  @include px {
+    font-family: var(--cdsp-font-body);
+  }
+}
+.c4p--coachmark__next--content-body :is(h1, h2, h3, h4) {
+  @include px {
+    font-family: var(--cdsp-font-heading);
+    font-weight: var(--cdsp-heading-weight);
+    font-size-adjust: var(--cdsp-heading-adjust);
+  }
+}
+.c4p--coachmark__next .c4p--coachmark__next--content-header--is-dragging {
+  @include px {
+    box-shadow: none;
+    outline: var(--cdsp-focus-width) solid var(--cds-background-inverse);
+  }
+}

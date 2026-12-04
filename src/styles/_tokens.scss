@@ -159,6 +159,12 @@ $one-bit-ink: (
   tag-border-blue, tag-border-cool-gray, tag-border-cyan, tag-border-gray, tag-border-green,
   tag-border-magenta, tag-border-purple, tag-border-red, tag-border-teal, tag-border-warm-gray,
 );
+// AI and chat tokens (AI label, decorated fields, chat buttons).
+$one-bit-ai-tint: (ai-aura-start, ai-aura-start-sm, ai-aura-hover-start, ai-aura-hover-background, ai-popover-caret-bottom-background,
+  ai-popover-caret-bottom-background-actions, chat-button-hover, chat-button-active, chat-button-selected);
+$one-bit-ai-paper: (ai-aura-end, ai-aura-hover-end, ai-popover-background);
+$one-bit-ai-ink: (ai-border-strong, ai-border-start, ai-border-end, ai-popover-caret-center, ai-popover-caret-bottom,
+  chat-button-text-selected);
 $one-bit-on-ink: (
   tag-color-blue, tag-color-cool-gray, tag-color-cyan, tag-color-gray, tag-color-green,
   tag-color-magenta, tag-color-purple, tag-color-red, tag-color-teal, tag-color-warm-gray,
@@ -183,4 +189,15 @@ $one-bit-on-ink: (
   @each $t in $one-bit-on-ink {
     --cds-#{$t}: var(--cds-background);
   }
+  @each $t in $one-bit-ai-tint {
+    --cds-#{$t}: color-mix(in srgb, var(--cds-text-primary) 16%, var(--cds-background));
+  }
+  @each $t in $one-bit-ai-paper {
+    --cds-#{$t}: var(--cds-background);
+  }
+  @each $t in $one-bit-ai-ink {
+    --cds-#{$t}: var(--cds-text-primary);
+  }
+  --cds-ai-drop-shadow: transparent;
+  --cds-ai-inner-shadow: transparent;
 }

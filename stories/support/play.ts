@@ -7,3 +7,10 @@ export async function clickFirst(root: Element, selector: string) {
   el?.click();
   await wait(150);
 }
+
+/** Overlays focus their close button on open, which pops its tooltip. Clear it for a calm screenshot. */
+export async function blurFocus() {
+  await wait(200);
+  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  await wait(100);
+}
