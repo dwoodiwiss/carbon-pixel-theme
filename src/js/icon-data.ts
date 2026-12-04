@@ -6,7 +6,7 @@
  * This file is the single source: `npm run build:icons` generates the Sass
  * copy used to swap the icons inside Carbon's own components.
  */
-import { PEOPLE_COMMUNICATION_ICONS } from './icons/people-communication.js';
+import { PEOPLE_COMMUNICATION } from './icon-sets/people-communication.js';
 
 const base: Record<string, string[]> = {
   'chevron-down': ['........', '........', '#......#', '##....##', '.##..##.', '..####..', '...##...', '........'],
@@ -49,7 +49,7 @@ const flipY = (rows: string[]) => [...rows].reverse();
 
 export const PIXEL_ICON_DATA: Record<string, string[]> = {
   ...base,
-  ...PEOPLE_COMMUNICATION_ICONS,
+  ...PEOPLE_COMMUNICATION,
   'chevron-up': flipY(base['chevron-down']),
   'chevron-left': rotate(base['chevron-down']),
   'chevron-right': flipX(rotate(base['chevron-down'])),

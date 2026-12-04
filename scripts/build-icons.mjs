@@ -1,18 +1,17 @@
 // Generates src/styles/_icon-data.scss from src/js/icon-data.ts so the CSS
 // that swaps Carbon's internal icons uses the same drawings as <PixelIcon>.
 // Needs Node 22.18+ (TypeScript type stripping).
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, existsSync } from 'node:fs';
 import { registerHooks } from 'node:module';
-// Source files import each other with '.js' specifiers (for tsc output);
-// map those to the '.ts' files when running straight from source.
+import { fileURLToPath } from 'node:url';
+// Source files import siblings as './x.js' (for tsc); point those at the .ts files.
 registerHooks({
-  resolve(specifier, context, next) {
-    try {
-      return next(specifier, context);
-    } catch (err) {
-      if (specifier.startsWith('.') && specifier.endsWith('.js')) return next(specifier.slice(0, -3) + '.ts', context);
-      throw err;
+  resolve(spec, ctx, next) {
+    if (spec.startsWith('.') && spec.endsWith('.js') && ctx.parentURL) {
+      const ts = new URL(spec.replace(/\.js$/, '.ts'), ctx.parentURL);
+      if (existsSync(fileURLToPath(ts))) return next(ts.href, ctx);
     }
+    return next(spec, ctx);
   },
 });
 const { PIXEL_ICON_DATA } = await import('../src/js/icon-data.ts');

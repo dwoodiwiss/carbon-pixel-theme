@@ -2,4 +2,4 @@ export * from './levels.js';
 export * from './switcher.js';
 export * from './react.js';
 export * from './icons.js';
-export * from './icons/people-communication-react.js';
+export * from './icon-sets/people-communication-react.js';
