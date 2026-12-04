@@ -104,12 +104,28 @@ svg[data-cdsp-icon] {
 .flatpickr-next-month svg {
   @include swap('chevron-right');
 }
+// The small toggle's check sits inside the knob at Carbon's own 6×5 size, one
+// pixel per cell. It appears only once the knob has finished moving, and goes
+// at once when switched off, so it never shows over a knob in mid-step.
+$toggle-check: ('.....#', '....##', '#..##.', '####..', '.##...');
 .cds--toggle__check {
-  @include swap('checkmark', var(--cds-support-success));
+  @include swap-rows($toggle-check, var(--cds-support-success));
   @include px {
-    inline-size: 8px;
-    block-size: 8px;
+    inline-size: 6px;
+    block-size: 5px;
+    transition: visibility 0s;
   }
+}
+.cds--toggle__switch--checked .cds--toggle__check {
+  @include px {
+    transition: visibility 0s 120ms;
+  }
+}
+.cds--toggle--disabled .cds--toggle__check {
+  @include swap-rows($toggle-check, var(--cds-button-disabled));
+}
+.cds--toggle--readonly .cds--toggle__check {
+  @include swap-rows($toggle-check, var(--cds-background));
 }
 // The two-handle slider's grips: a pixel handle with grip lines.
 $slider-grip: (

@@ -156,7 +156,9 @@ $dot: (
     clip-path: pill();
     border-radius: 0;
     background: dither(var(--cds-toggle-off));
-    transition: background-color 120ms var(--cdsp-motion);
+    // The track swaps colour in one frame: a stepped fade from the dithered
+    // off state passes through a transparent frame and the track vanishes.
+    transition: none;
 
     &::before {
       border-radius: 0;

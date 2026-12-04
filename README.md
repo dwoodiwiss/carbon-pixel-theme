@@ -25,6 +25,8 @@ The repository is private, so install it straight from GitHub (you need read acc
 npm install @carbon/react github:dwoodiwiss/carbon-pixel-theme
 ```
 
+Until PR #1 is merged, install from its branch: `github:dwoodiwiss/carbon-pixel-theme#claude/project-thread-vl8y8n`.
+
 `npm install` builds the package automatically (`prepare` script), so `dist/` is created for you.
 
 ### 2. Load the styles
@@ -45,9 +47,10 @@ Using Sass? Replace the CSS import with:
 @use 'carbon-pixel-theme/scss';
 ```
 
-That's it: every Carbon component on the page now renders at the default level, **Block**.
+Every Carbon component on the page now renders at the default level, **Block**. To redraw Carbon's
+icons in pixels too, add the switcher (step 3) or call `setPixelLevel('block')` once at startup.
 
-### 3. (Optional) Add the floating switcher
+### 3. Add the floating switcher
 
 The switcher sits in the bottom-right corner and lets anyone viewing the page pick Off or any pixel level,
 and a Carbon theme. Their choice is remembered in `localStorage`.
@@ -199,7 +202,7 @@ import 'carbon-pixel-theme/css';
 npm install
 npm run storybook          # Storybook with Level and Theme in the toolbar
 npm run gallery            # the phone-friendly preview page
-npm run audit              # scans every story at every level for stock icons and rounded/soft styling
+npm run audit              # scans every story at every level for stock icons, rounded/soft styling and smooth motion
 npm run test:visual        # screenshot tests (writes to tests/__screenshots__/local)
 npm run build              # dist/carbon-pixel.css and dist/js
 ```

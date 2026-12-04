@@ -105,6 +105,21 @@ Calls made while building, for review. Each one is easy to change.
   rounded corner, blurred shadow or blur filter. It found 25 stock icons and 8 rounded/soft styles
   (content switcher, overflow menu shadow, AI caret, toggle skeleton, rounded icon boxes); all are fixed
   and it now reports 0.
+- **Motion is stepped everywhere.** One zero-specificity rule gives every transition and animation inside a
+  pixel level the level's stepped timing (`steps(3)`, or `steps(2)` at Bitmap), so hovers, accordions,
+  modals, chevrons, date pickers, copy feedback and IBM Products animations never show smooth in-between
+  frames. Off keeps Carbon's easing.
+- **The audit also checks motion** (`scripts/audit-motion.mjs`): it hovers and clicks every interactive part
+  of every story at all four levels with animations slowed tenfold, and samples frames mid-transition for
+  stock icons and smooth timing. First run found 62 smooth transitions; it now reports 0.
+- **Toggle:** the track swaps colour in one frame (a stepped fade from the dithered off state passed
+  through a transparent frame). The small toggle's tick is a 6×5 pixel drawing inside the knob, shown only
+  once the knob has arrived.
+- **Loading spinner** is a sprite: eight pixel blocks in a ring, with a lit head and a two-block trail that
+  steps one block per frame (8 frames, 720 ms). Nothing rotates, so blocks stay on the pixel grid. The
+  track is dithered at Dither and Bitmap; 1-bit uses the interactive colour on a tint track with no greys.
+  Carbon's SVG stays in the DOM, hidden, so its title still labels the spinner. Reduced motion halves the
+  pace rather than stopping it, since the spinner is the only sign that something is happening.
 
 ## AI and product patterns
 - **AI label:** square, notched buttons in the CTA font; the explanation callout is square, framed in the

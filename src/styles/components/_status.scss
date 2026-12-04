@@ -1,3 +1,4 @@
+@use 'sass:list';
 @use '../mixins' as *;
 
 // Tag, Loading, InlineLoading, ProgressBar, ProgressIndicator, Skeletons and
@@ -31,26 +32,92 @@
 }
 
 // --------------------------------------------------------------- Loading
-// The spinner turns in eight hard steps, like a sprite.
-:is(.cds--loading, .cds--inline-loading__animation .cds--loading) {
-  @include px {
-    animation-timing-function: steps(8, end) !important;
+// A sprite spinner: a ring of eight pixel blocks with a lit head and a fading
+// two-block trail that steps round one block per frame. Nothing rotates, so
+// every block stays on the pixel grid. Carbon's SVG arc is hidden; its <title>
+// still labels the spinner for screen readers. The same drawing serves the
+// 16px size at one pixel per cell.
+$spinner: (
+  '......####......',
+  '......####......',
+  '..###.####.###..',
+  '..###......###..',
+  '..###......###..',
+  '................',
+  '###..........###',
+  '###..........###',
+  '###..........###',
+  '###..........###',
+  '................',
+  '..###......###..',
+  '..###......###..',
+  '..###.####.###..',
+  '......####......',
+  '......####......',
+);
+// Each block sits inside its own 45° wedge, so a conic gradient with hard
+// stops colours whole blocks, never part of one.
+@function spinner-frame($head) {
+  $stops: ();
+  @for $s from 0 through 7 {
+    $d: ($head - $s + 8) % 8;
+    $c: transparent;
+    @if $d == 0 {
+      $c: var(--cdsp-spin-head);
+    } @else if $d == 1 {
+      $c: var(--cdsp-spin-trail-1);
+    } @else if $d == 2 {
+      $c: var(--cdsp-spin-trail-2);
+    }
+    $stops: list.append($stops, #{$c} #{$s * 45}deg #{($s + 1) * 45}deg, $separator: comma);
+  }
+  @return conic-gradient(from -22.5deg, #{$stops});
+}
+@keyframes cdsp-spin {
+  @for $f from 0 through 7 {
+    #{$f * 12.5%} {
+      background-image: spinner-frame($f), var(--cdsp-spin-track);
+    }
+  }
+  100% {
+    background-image: spinner-frame(0), var(--cdsp-spin-track);
   }
 }
-.cds--loading__svg {
+.cds--loading {
   @include px {
-    shape-rendering: crispEdges;
+    --cdsp-spin-head: var(--cds-interactive);
+    --cdsp-spin-trail-1: color-mix(in srgb, var(--cds-interactive) 66%, var(--cds-layer-accent));
+    --cdsp-spin-trail-2: color-mix(in srgb, var(--cds-interactive) 33%, var(--cds-layer-accent));
+    // Dithered at Dither and Bitmap levels, flat at Block.
+    --cdsp-spin-track: repeating-conic-gradient(var(--cds-layer-accent) 0 25%, var(--cdsp-dither-gap, var(--cds-layer-accent)) 0 50%);
+    background-image: spinner-frame(0), var(--cdsp-spin-track);
+    background-size: 100% 100%, var(--cdsp-dither-size) var(--cdsp-dither-size);
+    @include pixel-mask($spinner);
+    animation: cdsp-spin 720ms step-end infinite !important;
+    transform: none !important;
+
+    > svg {
+      visibility: hidden;
+    }
   }
 }
-.cds--loading__stroke,
-.cds--loading__background {
+// 1-bit: no greys, so the trail is one more lit block over the tint track.
+[data-pixel-level='bitmap-1bit'] .cds--loading {
+  --cdsp-spin-trail-1: var(--cds-interactive);
+  --cdsp-spin-trail-2: transparent;
+}
+// Carbon spins the stopped spinner out; here it just stops on its first frame.
+.cds--loading--stop {
   @include px {
-    stroke-width: 12;
+    animation: none !important;
   }
 }
-.cds--loading--small :is(.cds--loading__stroke, .cds--loading__background) {
-  @include px {
-    stroke-width: 18;
+// Reduced motion: still shows activity, at half the pace.
+@media (prefers-reduced-motion: reduce) {
+  .cds--loading:not(.cds--loading--stop) {
+    @include px {
+      animation-duration: 1440ms !important;
+    }
   }
 }
 .cds--loading-overlay {

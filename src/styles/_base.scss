@@ -51,3 +51,15 @@ svg {
     font-size-adjust: inherit;
   }
 }
+
+// Motion: everything that moves inside a pixel level moves in hard steps, like
+// a sprite. Carbon's own easings (and IBM Products' and flatpickr's) would
+// otherwise give smooth in-between frames on hovers, accordions, modals,
+// chevrons and the rest. Zero specificity, so any component rule that picks
+// its own stepped timing (the spinner, skeletons) still wins.
+:where([data-pixel-level]:not([data-pixel-level='off'])) :where(*:not([data-pixel-level='off'], [data-pixel-level='off'] *)),
+:where([data-pixel-level]:not([data-pixel-level='off'])) :where(*:not([data-pixel-level='off'], [data-pixel-level='off'] *))::before,
+:where([data-pixel-level]:not([data-pixel-level='off'])) :where(*:not([data-pixel-level='off'], [data-pixel-level='off'] *))::after {
+  transition-timing-function: var(--cdsp-motion) !important;
+  animation-timing-function: var(--cdsp-motion) !important;
+}
