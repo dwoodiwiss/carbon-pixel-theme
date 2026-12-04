@@ -138,8 +138,16 @@ level on `<html>` (as `setPixelLevel` and the switcher do) rather than on a wrap
 Every Carbon icon has a pixel version. 526 everyday icons are hand-drawn on an 8×8 grid; the other 2,263
 are Carbon's own drawings reduced to 16×16 automatically. Hand-drawn always wins.
 
-Icons inside Carbon's own components (chevrons, close, checkmarks, the overflow menu and so on) are swapped
-automatically. You don't need to change anything.
+Icons already on the page are redrawn automatically: the ones inside Carbon's own components (chevrons,
+close buttons, status icons, the UI shell, IBM Products) and any you render from `@carbon/icons-react`. A
+small script recognises each Carbon icon by its drawing and adds the pixel version; the stylesheet shows
+that one unless the level is Off. `setPixelLevel`, the switcher and `<PixelTheme>` start it for you. If you
+only use the CSS and data attribute, start it yourself once:
+
+```js
+import { startPixelIcons } from 'carbon-pixel-theme';
+startPixelIcons();
+```
 
 For icons you place yourself, import from `carbon-pixel-theme/icons`. The names match `@carbon/icons-react`
 exactly, so switching is an import change:
@@ -191,6 +199,7 @@ import 'carbon-pixel-theme/css';
 npm install
 npm run storybook          # Storybook with Level and Theme in the toolbar
 npm run gallery            # the phone-friendly preview page
+npm run audit              # scans every story at every level for stock icons and rounded/soft styling
 npm run test:visual        # screenshot tests (writes to tests/__screenshots__/local)
 npm run build              # dist/carbon-pixel.css and dist/js
 ```

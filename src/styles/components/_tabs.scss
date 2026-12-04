@@ -84,3 +84,25 @@
     border-block-width: var(--cdsp-unit);
   }
 }
+
+// The small content switcher and its selected indicator are rounded in stock Carbon.
+.cds--content-switcher,
+.cds--content-switcher-btn {
+  @include px {
+    border-radius: 0;
+    &::after,
+    &::before {
+      border-radius: 0;
+    }
+  }
+}
+// Carbon's own selectors for these are more specific than ours.
+.cds--content-switcher .cds--content-switcher-btn {
+  @include px {
+    &::after,
+    &::before,
+    &:disabled {
+      border-radius: 0 !important;
+    }
+  }
+}

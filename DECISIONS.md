@@ -93,6 +93,19 @@ Calls made while building, for review. Each one is easy to change.
 - **UI Shell:** thicker current-page bars in the header and side nav, the current side-nav link in the CTA
   font, stepped motion for the side nav and panels, and a hard shadow on header menus.
 
+- **Every Carbon icon in the page is redrawn at runtime (`src/js/pixelate.ts`).** Carbon icons have no
+  class saying which icon they are, so CSS alone could only swap the few it can target. The script
+  fingerprints each `<svg>`'s drawing, matches it against all sizes of all 2,788 icons, and adds a pixel
+  `<path class="cdsp-px">` inside it. It never removes React's own nodes, so React can keep updating the
+  icon; Off hides the pixel path and shows Carbon's drawing again. It ships in the main entry (about
+  350 KB of icon data uncompressed) so it works with nothing extra to import.
+- **One-off drawings that aren't in Carbon's icon set** (date picker month arrows, toggle tick, slider
+  handles) are swapped in CSS.
+- **`npm run audit`** scans all 69 stories at all four levels on White and G100 for any visible stock icon,
+  rounded corner, blurred shadow or blur filter. It found 25 stock icons and 8 rounded/soft styles
+  (content switcher, overflow menu shadow, AI caret, toggle skeleton, rounded icon boxes); all are fixed
+  and it now reports 0.
+
 ## AI and product patterns
 - **AI label:** square, notched buttons in the CTA font; the explanation callout is square, framed in the
   AI border colour, with the stepped popover caret.

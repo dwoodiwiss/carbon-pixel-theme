@@ -1,3 +1,4 @@
+import { startPixelIcons } from './pixelate.js';
 /** Pixel levels, in order of increasing pixelation. `off` is stock Carbon. */
 export const PIXEL_LEVELS = ['off', 'block', 'dither', 'bitmap', 'bitmap-1bit'] as const;
 export type PixelLevel = (typeof PIXEL_LEVELS)[number];
@@ -73,6 +74,7 @@ export function setPixelLevel(level: PixelLevel, options: { target?: Element; pe
   const el = root(options.target);
   if (!el) return;
   el.setAttribute(LEVEL_ATTRIBUTE, level);
+  startPixelIcons();
   if (options.persist) write(LEVEL_KEY, level);
   el.dispatchEvent(new CustomEvent(LEVEL_EVENT, { bubbles: true, detail: { level } }));
 }

@@ -1,3 +1,4 @@
+import { startPixelIcons } from './pixelate.js';
 import { createElement, useEffect, useRef, type HTMLAttributes, type ReactNode } from 'react';
 import { createPixelSwitcher, type PixelSwitcherHandle, type PixelSwitcherOptions } from './switcher.js';
 import type { PixelLevel } from './levels.js';
@@ -40,5 +41,8 @@ export interface PixelThemeProps extends HTMLAttributes<HTMLElement> {
  * to pick the colour theme for the same area.
  */
 export function PixelTheme({ level, as = 'div', children, ...rest }: PixelThemeProps) {
+  useEffect(() => {
+    startPixelIcons();
+  }, []);
   return createElement(as, { ...rest, 'data-pixel-level': level }, children);
 }

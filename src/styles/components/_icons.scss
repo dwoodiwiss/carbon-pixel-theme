@@ -7,15 +7,18 @@
 // position; its paths are hidden and the pixel drawing is painted with a mask.
 // (Icons you render yourself come from <PixelIcon> or the named exports.)
 
-@mixin swap($name, $color: var(--cds-icon-primary)) {
+@mixin swap-rows($rows, $color: var(--cds-icon-primary)) {
   @include px {
     > * {
       visibility: hidden;
     }
     background-color: $color;
-    -webkit-mask: pixel-svg(map.get(data.$icons, $name)) center / 100% 100% no-repeat;
-    mask: pixel-svg(map.get(data.$icons, $name)) center / 100% 100% no-repeat;
+    -webkit-mask: pixel-svg($rows) center / 100% 100% no-repeat;
+    mask: pixel-svg($rows) center / 100% 100% no-repeat;
   }
+}
+@mixin swap($name, $color: var(--cds-icon-primary)) {
+  @include swap-rows(map.get(data.$icons, $name), $color);
 }
 
 .cds--list-box__menu-icon > svg {
@@ -75,5 +78,66 @@ $support: (
     .cds--#{$f}--low-contrast.cds--#{$f}--#{$kind} .cds--#{$f}__icon {
       @include swap($icon, var(--cds-support-#{map.get($support, $kind)}));
     }
+  }
+}
+
+// ------------------------------------------------- Every other Carbon icon
+// src/js/pixelate.ts recognises Carbon icons anywhere in the page and adds a
+// pixel drawing (.cdsp-px) inside the <svg>. Show that instead of Carbon's
+// drawing, except under Off.
+svg[data-cdsp-icon] {
+  @include px {
+    & > :not(.cdsp-px) {
+      display: none;
+    }
+  }
+}
+[data-pixel-level='off'] .cdsp-px {
+  display: none;
+}
+
+// ------------------------------------- Carbon's own one-off inline drawings
+// These aren't from the icon set, so the runtime pass can't recognise them.
+.flatpickr-prev-month svg {
+  @include swap('chevron-left');
+}
+.flatpickr-next-month svg {
+  @include swap('chevron-right');
+}
+.cds--toggle__check {
+  @include swap('checkmark', var(--cds-support-success));
+  @include px {
+    inline-size: 8px;
+    block-size: 8px;
+  }
+}
+// The two-handle slider's grips: a pixel handle with grip lines.
+$slider-grip: (
+  '.######.',
+  '#......#',
+  '#......#',
+  '#.#..#.#',
+  '#.#..#.#',
+  '#.#..#.#',
+  '#.#..#.#',
+  '#.#..#.#',
+  '#.#..#.#',
+  '#......#',
+  '#......#',
+  '.######.',
+);
+.cds--slider__thumb-icon {
+  @include swap-rows($slider-grip, var(--cds-layer-selected-inverse));
+}
+.cds--slider__thumb-icon--focus {
+  @include swap-rows($slider-grip, var(--cds-interactive));
+}
+
+// Carbon rounds some icon boxes (radio-tile ticks, progress warnings); a
+// rounded <svg> clips the pixel drawing into a circle.
+svg[data-cdsp-icon],
+.cds--progress__warning {
+  @include px {
+    border-radius: 0;
   }
 }

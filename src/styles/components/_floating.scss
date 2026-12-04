@@ -120,3 +120,20 @@ $floating: '.cds--list-box__menu, .cds--menu, .cds--overflow-menu-options, .cds-
     clip-path: notch();
   }
 }
+
+// The open overflow menu's trigger keeps a soft shadow in stock Carbon.
+.cds--overflow-menu.cds--overflow-menu--open {
+  @include px {
+    box-shadow: none;
+  }
+}
+// Any popover caret's rounded tip (the AI label's in particular).
+.cds--popover-caret {
+  @include px {
+    &::before,
+    &::after {
+      // !important: the AI label's caret rules are much more specific.
+      border-radius: 0 !important;
+    }
+  }
+}

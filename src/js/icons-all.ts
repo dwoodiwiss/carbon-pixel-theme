@@ -2,11 +2,9 @@
 // One export per Carbon icon, named as in @carbon/icons-react, so switching an
 // import is a one-line change. Each draws the hand-drawn pixel icon where one
 // exists and the automatic 16×16 conversion otherwise.
-import { named, registerAutoIcons } from './icons.js';
-import { AUTO_ICON_DATA } from './icon-data-auto.js';
+import { named } from './icons.js';
 
-registerAutoIcons(AUTO_ICON_DATA);
-export { PixelIcon, registerAutoIcons } from './icons.js';
+export { PixelIcon } from './icons.js';
 
 export const _4K = named('4k', '_4K');
 export const _4KFilled = named('4k-filled', '_4KFilled');

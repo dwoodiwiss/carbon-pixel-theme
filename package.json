@@ -39,7 +39,8 @@
     "test:visual": "npm run build:storybook && playwright test",
     "test:visual:update": "npm run build:storybook && playwright test --update-snapshots",
     "build:icons": "node scripts/build-icons.mjs",
-    "build:auto-icons": "node scripts/build-auto-icons.mjs && npm run build:icons"
+    "build:auto-icons": "node scripts/build-auto-icons.mjs && npm run build:icons",
+    "audit": "npm run build:storybook && node scripts/audit-icons.mjs && node scripts/audit-style.mjs"
   },
   "peerDependencies": {
     "@carbon/react": "^1.60.0",

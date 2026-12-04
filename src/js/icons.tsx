@@ -1,31 +1,10 @@
 import { createElement, forwardRef, type SVGProps } from 'react';
 import { PIXEL_ICON_DATA, pixelPath } from './icon-data.js';
+import { pixelIconRows } from './icon-lookup.js';
+
+export { decodeHexGrid, pixelIconRows } from './icon-lookup.js';
 
 export type PixelIconName = keyof typeof PIXEL_ICON_DATA;
-
-// The automatic 16×16 versions of every Carbon icon live in a separate entry
-// ('carbon-pixel-theme/icons'), so apps that don't import it don't ship them.
-let autoIcons: Record<string, string> = {};
-/** Called by the 'carbon-pixel-theme/icons' entry. */
-export function registerAutoIcons(data: Record<string, string>) {
-  autoIcons = { ...autoIcons, ...data };
-}
-
-/** Decodes a 16×16 hex grid (4 hex digits per row) into '#'/'.' rows. */
-export function decodeHexGrid(hex: string): string[] {
-  const rows: string[] = [];
-  for (let i = 0; i < hex.length; i += 4) {
-    rows.push(parseInt(hex.slice(i, i + 4), 16).toString(2).padStart(16, '0').replace(/1/g, '#').replace(/0/g, '.'));
-  }
-  return rows;
-}
-
-/** Rows for an icon: the hand-drawn 8×8 drawing, else the automatic 16×16 one, else undefined. */
-export function pixelIconRows(name: string): string[] | undefined {
-  if (PIXEL_ICON_DATA[name]) return PIXEL_ICON_DATA[name];
-  const hex = autoIcons[name];
-  return hex ? decodeHexGrid(hex) : undefined;
-}
 
 export interface PixelIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   /** Icon name, in Carbon's kebab-case naming (e.g. 'chevron-down'). */
@@ -35,6 +14,7 @@ export interface PixelIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   /** Accessible label. Without one the icon is hidden from assistive tech. */
   title?: string;
 }
+
 
 /** A pixel-art icon: hand-drawn on an 8×8 grid, or Carbon's own drawing reduced to 16×16. */
 export const PixelIcon = forwardRef<SVGSVGElement, PixelIconProps>(function PixelIcon(
@@ -52,6 +32,7 @@ export const PixelIcon = forwardRef<SVGSVGElement, PixelIconProps>(function Pixe
       height: size,
       fill: 'currentColor',
       shapeRendering: 'crispEdges',
+      'data-cdsp-pixel': '',
       focusable: 'false',
       'aria-hidden': title ? undefined : true,
       role: title ? 'img' : undefined,

@@ -146,3 +146,10 @@
     clip-path: notch(2px);
   }
 }
+
+.cds--toggle__skeleton-circle {
+  @include px {
+    border-radius: 0;
+    clip-path: notch(2px);
+  }
+}
