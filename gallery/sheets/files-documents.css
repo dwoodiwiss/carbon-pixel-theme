@@ -1,0 +1,20 @@
+html, body { margin: 0; }
+.sh { min-height: 100vh; background: var(--cds-background); color: var(--cds-text-primary); padding: 16px 16px 48px; box-sizing: border-box; }
+.sh h1 { font-size: 1.75rem; margin: 0 0 8px; }
+.sh h2 { font-size: 1.25rem; margin: 32px 0 8px; }
+.sh h3 { font-size: 1rem; margin: 24px 0 8px; }
+.sh p { margin: 0 0 12px; color: var(--cds-text-secondary); max-width: 40rem; }
+.sh-seg { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 16px; }
+.sh-seg button { font: inherit; font-size: 0.875rem; padding: 8px 12px; border: 2px solid var(--cds-border-strong-01); background: var(--cds-layer-01); color: var(--cds-text-primary); cursor: pointer; }
+.sh-seg button[aria-pressed='true'] { background: var(--cds-background-inverse); color: var(--cds-text-inverse); border-color: var(--cds-background-inverse); }
+.sh-cols, .sh-cells { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; max-width: 520px; }
+.sh-cols { position: sticky; top: 0; z-index: 2; background: var(--cds-background); padding: 8px 0; font-size: 0.75rem; color: var(--cds-text-secondary); text-align: center; border-bottom: 1px solid var(--cds-border-subtle-01); }
+.sh-row { padding: 10px 0; border-bottom: 1px solid var(--cds-border-subtle-01); max-width: 520px; }
+.sh-name { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; margin-bottom: 6px; color: var(--cds-text-secondary); }
+.sh-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0; background: var(--cds-layer-01); color: var(--cds-icon-primary); }
+.sh-cell svg { fill: currentColor; }
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.sh-grid figure { margin: 0; padding: 12px 4px 8px; background: var(--cds-layer-01); display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--cds-icon-primary); }
+.sh-grid svg { fill: currentColor; }
+.sh-grid figcaption { font-size: 0.6875rem; text-align: center; word-break: break-word; color: var(--cds-text-secondary); }
+.sh-buttons { display: flex; flex-wrap: wrap; gap: 8px; }

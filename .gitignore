@@ -2,6 +2,7 @@ node_modules/
 dist/
 storybook-static/
 gallery-dist/
+sheets-dist/
 test-results/
 playwright-report/
 tests/__screenshots__/local/
