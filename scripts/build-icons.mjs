@@ -2,6 +2,19 @@
 // that swaps Carbon's internal icons uses the same drawings as <PixelIcon>.
 // Needs Node 22.18+ (TypeScript type stripping).
 import { writeFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+// Source files import each other with '.js' specifiers (for tsc output);
+// map those to the '.ts' files when running straight from source.
+registerHooks({
+  resolve(specifier, context, next) {
+    try {
+      return next(specifier, context);
+    } catch (err) {
+      if (specifier.startsWith('.') && specifier.endsWith('.js')) return next(specifier.slice(0, -3) + '.ts', context);
+      throw err;
+    }
+  },
+});
 const { PIXEL_ICON_DATA } = await import('../src/js/icon-data.ts');
 const entries = Object.entries(PIXEL_ICON_DATA)
   .map(([name, rows]) => `  '${name}': (${rows.map((r) => `'${r}'`).join(', ')}),`)
