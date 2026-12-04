@@ -8,7 +8,7 @@ const named = (name: string, display: string) => {
   return C;
 };
 
-// Named exports matching @carbon/icons-react, media and editing batch.
+// Named exports for the "Media and editing" pixel icons, matching @carbon/icons-react names.
 export const Camera = named('camera', 'Camera');
 export const ClosedCaption = named('closed-caption', 'ClosedCaption');
 export const ColorPalette = named('color-palette', 'ColorPalette');
@@ -17,9 +17,7 @@ export const Erase = named('erase', 'Erase');
 export const Eyedropper = named('eyedropper', 'Eyedropper');
 export const Headphones = named('headphones', 'Headphones');
 export const Image = named('image', 'Image');
-export const ListBulleted = named('list-bulleted', 'ListBulleted');
 export const ListChecked = named('list-checked', 'ListChecked');
-export const ListNumbered = named('list-numbered', 'ListNumbered');
 export const MediaLibrary = named('media-library', 'MediaLibrary');
 export const Microphone = named('microphone', 'Microphone');
 export const MicrophoneFilled = named('microphone-filled', 'MicrophoneFilled');

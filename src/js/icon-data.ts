@@ -6,7 +6,7 @@
  * This file is the single source: `npm run build:icons` generates the Sass
  * copy used to swap the icons inside Carbon's own components.
  */
-import { MEDIA_EDITING_ICONS } from './icons/media-editing.js';
+import { MEDIA_EDITING } from './icon-sets/media-editing.js';
 
 const base: Record<string, string[]> = {
   'chevron-down': ['........', '........', '#......#', '##....##', '.##..##.', '..####..', '...##...', '........'],
@@ -49,7 +49,7 @@ const flipY = (rows: string[]) => [...rows].reverse();
 
 export const PIXEL_ICON_DATA: Record<string, string[]> = {
   ...base,
-  ...MEDIA_EDITING_ICONS,
+  ...MEDIA_EDITING,
   'chevron-up': flipY(base['chevron-down']),
   'chevron-left': rotate(base['chevron-down']),
   'chevron-right': flipX(rotate(base['chevron-down'])),
