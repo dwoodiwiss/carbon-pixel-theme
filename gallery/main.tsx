@@ -63,12 +63,18 @@ function Gallery() {
 }
 
 // Open modals and menus move focus as they mount, which scrolls the page. Put the reader back.
+// Overlays keep mounting for a moment, so do it a few times until the reader scrolls.
 const startHash = location.hash;
-setTimeout(() => {
-  if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-  if (startHash) document.getElementById(startHash.slice(1))?.scrollIntoView();
-  else window.scrollTo(0, 0);
-}, 300);
+let readerScrolled = false;
+for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, () => (readerScrolled = true), { once: true, passive: true });
+for (const ms of [300, 900, 1800, 3000]) {
+  setTimeout(() => {
+    if (readerScrolled) return;
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    if (startHash) document.getElementById(startHash.slice(1))?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, ms);
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

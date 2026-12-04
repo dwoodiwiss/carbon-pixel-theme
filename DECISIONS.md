@@ -74,16 +74,43 @@ Calls made while building, for review. Each one is easy to change.
 - **Code snippets** follow the level's mono font (VT323 at Bitmap density) and their fade edge is dithered.
 
 ## Icons and UI Shell
-- **37 pixel icons on an 8×8 grid**, named after Carbon's icons. Apps use `<PixelIcon name="…">` or named
-  exports (`ChevronDown`, `Close`, …) that mirror `@carbon/icons-react`, so swapping is a one-line import
-  change. A full pixel version of Carbon's 2,000+ icons is out of scope.
+- **Every Carbon icon has a pixel version (2,788, from `@carbon/icons` 11.93).** 526 are hand-drawn on an
+  8×8 grid (the original 38 plus ten themed batches drawn in parallel: core actions, navigation and layout,
+  status and feedback, files and documents, people and communication, data and charts, devices, cloud and
+  dev, commerce and business, media and editing, weather, nature and AI). The rest are Carbon's own drawings
+  reduced to a 16×16 grid by `scripts/build-auto-icons.mjs` (a cell is ink when 40% or more is covered).
+  Hand-drawn always wins.
+- **Duplicates across batches:** 28 names were drawn twice. The drawing closer to Carbon's was kept (for
+  example the outline thumbs and microphone, the dashboard with tiles, the box with a lid for package).
+  `npm run build:icons` would list any new duplicates.
+- **`error-filled` redrawn** as Carbon's circle with a slash (it was an X, which is Carbon's `misuse`).
+- **Two entries:** the main entry keeps `PixelIcon` and the original named exports; the full set is
+  `carbon-pixel-theme/icons`, named exactly as in `@carbon/icons-react`, so apps that don't import it don't
+  ship the extra ~250 KB of icon data.
 - **Icons inside Carbon components are swapped by CSS** where the icon is stable: list-box and select
   chevrons, selected-item ticks, search and clear, calendar, overflow menu, modal close, and notification
   status icons. Other internal icons keep Carbon's drawing, rendered without anti-aliasing.
 - **UI Shell:** thicker current-page bars in the header and side nav, the current side-nav link in the CTA
   font, stepped motion for the side nav and panels, and a hard shadow on header menus.
-- **Not styled specifically:** AILabel, PageHeader, SidePanel, Tearsheet, Coachmark and Chat button. They
-  still pick up the shared rules (fonts, focus, icons, floating shadow) but have no dedicated overrides.
+
+## AI and product patterns
+- **AI label:** square, notched buttons in the CTA font; the explanation callout is square, framed in the
+  AI border colour, with the stepped popover caret.
+- **AI aura, posterised:** Carbon's soft blue gradient becomes a solid band, a dithered band (solid in Block)
+  and then the plain surface. Used on the AI callout, AI tiles and modals, and fields with an AI label. AI
+  rows in data tables get a hard band and a pixel edge instead of a fade.
+- **Chat button:** the stepped pixel pill used for tags; outlined variants use a one-pixel notch so their
+  frame stays closed. Hover and selected backgrounds are dithered.
+- **Page header:** pixel heading font for the title, label font for the subtitle and breadcrumb, and a
+  dithered pixel rule under the tab bar.
+- **Side panel and Tearsheet (IBM Products):** dithered scrims, a thick pixel edge on the side facing the
+  page, heading fonts, and grid-unit dividers. `@carbon/ibm-products` is a dev dependency for stories only;
+  apps that use it load its CSS as usual, before the pixel layer.
+- **Coachmark:** the round rippling beacon becomes a pixel dot in a pixel ring that blinks in steps (and
+  stops for reduced motion).
+- **1-bit:** Carbon's AI and chat tokens are remapped to the two inks plus the tint.
+- **IBM Products imports `@carbon/react/icons`,** which the published `@carbon/react` doesn't ship. Storybook
+  and the gallery alias it to `@carbon/icons-react`.
 
 ## Preview gallery
 - **The phone preview renders every `visual` story** with the real `@carbon/react` and the same

@@ -135,23 +135,45 @@ level on `<html>` (as `setPixelLevel` and the switcher do) rather than on a wrap
 
 ### Pixel icons
 
-Icons inside Carbon's own components (chevrons, close, checkmarks, the overflow menu and so on) are
-swapped for 8×8 pixel drawings automatically. You don't need to change anything.
+Every Carbon icon has a pixel version. 526 everyday icons are hand-drawn on an 8×8 grid; the other 2,263
+are Carbon's own drawings reduced to 16×16 automatically. Hand-drawn always wins.
 
-For icons you place yourself, the package has pixel versions with the same names as `@carbon/icons-react`,
-so switching is an import change:
+Icons inside Carbon's own components (chevrons, close, checkmarks, the overflow menu and so on) are swapped
+automatically. You don't need to change anything.
+
+For icons you place yourself, import from `carbon-pixel-theme/icons`. The names match `@carbon/icons-react`
+exactly, so switching is an import change:
 
 ```jsx
-// import { Add, Settings } from '@carbon/icons-react';
-import { Add, Settings, PixelIcon } from 'carbon-pixel-theme';
+// import { Add, ChartBar, Settings } from '@carbon/icons-react';
+import { Add, ChartBar, Settings } from 'carbon-pixel-theme/icons';
 
 <Button renderIcon={Add}>Add</Button>
-<Settings size={16} />
-<PixelIcon name="chevron-down" size={24} title="Expand" />
+<ChartBar size={32} />
 ```
 
-Sizes that are multiples of 8 keep the pixels square. The drawings live in `src/js/icon-data.ts`.
-After changing them, run `npm run build:icons` to regenerate the Sass copy used by the stylesheet.
+Or by name: `import { PixelIcon } from 'carbon-pixel-theme'` and `<PixelIcon name="chevron-down" size={24} />`.
+Names are Carbon's in kebab case (`chart-bar`, `user-multiple`). The main entry only knows the hand-drawn
+icons; importing `carbon-pixel-theme/icons` anywhere in your app makes every icon available.
+
+Sizes that are multiples of 16 keep every pixel square. To change icons:
+
+- Hand-drawn icons live in `src/js/icon-data.ts` and the batches in `src/js/icon-sets/`. Run
+  `npm run build:icons` afterwards to regenerate the Sass copy the stylesheet uses.
+- `npm run build:auto-icons` regenerates the automatic set from the installed `@carbon/icons` (run it after
+  upgrading Carbon).
+
+## AI and IBM Products components
+
+AI label, Page header and Chat button come from `@carbon/react` and need nothing extra. Side panel,
+Tearsheet and Coachmark come from `@carbon/ibm-products`: load its CSS after Carbon's and before the
+pixel layer.
+
+```js
+import '@carbon/styles/css/styles.css';
+import '@carbon/ibm-products/css/index-without-carbon.css';
+import 'carbon-pixel-theme/css';
+```
 
 ## How it works
 

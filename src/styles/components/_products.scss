@@ -134,8 +134,9 @@
   .cds--list-box__wrapper--decorator .cds--list-box
 ):has(~ * .cds--ai-label, .cds--ai-label) {
   @include px {
-    background-image: ai-field-aura();
-    border-block-end-width: var(--cdsp-border-width);
+    // Carbon's own selectors here are very specific, so these need !important.
+    background-image: ai-field-aura() !important;
+    border-block-end-width: var(--cdsp-border-width) !important;
   }
 }
 
