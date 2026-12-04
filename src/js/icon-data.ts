@@ -6,6 +6,8 @@
  * This file is the single source: `npm run build:icons` generates the Sass
  * copy used to swap the icons inside Carbon's own components.
  */
+import { DATA_CHARTS_ICONS } from './icons/data-charts.js';
+
 const base: Record<string, string[]> = {
   'chevron-down': ['........', '........', '#......#', '##....##', '.##..##.', '..####..', '...##...', '........'],
   close: ['##....##', '###..###', '.######.', '..####..', '..####..', '.######.', '###..###', '##....##'],
@@ -47,6 +49,7 @@ const flipY = (rows: string[]) => [...rows].reverse();
 
 export const PIXEL_ICON_DATA: Record<string, string[]> = {
   ...base,
+  ...DATA_CHARTS_ICONS,
   'chevron-up': flipY(base['chevron-down']),
   'chevron-left': rotate(base['chevron-down']),
   'chevron-right': flipX(rotate(base['chevron-down'])),
