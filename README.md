@@ -22,10 +22,10 @@ There are four pixel levels plus **Off**, and every level works with all four Ca
 The repository is private, so install it straight from GitHub (you need read access):
 
 ```sh
-npm install @carbon/react github:dwoodiwiss/carbon-pixel-theme
+npm install @carbon/react github:dwoodiwiss/carbon-pixel-theme#dev
 ```
 
-Until PR #1 is merged, install from its branch: `github:dwoodiwiss/carbon-pixel-theme#claude/project-thread-vl8y8n`.
+All work lands on the `dev` branch; `main` is empty for now.
 
 `npm install` builds the package automatically (`prepare` script), so `dist/` is created for you.
 
