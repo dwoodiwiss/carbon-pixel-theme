@@ -3,6 +3,30 @@ import { PIXEL_ICON_DATA, pixelPath } from './icon-data.js';
 
 export type PixelIconName = keyof typeof PIXEL_ICON_DATA;
 
+// The automatic 16×16 versions of every Carbon icon live in a separate entry
+// ('carbon-pixel-theme/icons'), so apps that don't import it don't ship them.
+let autoIcons: Record<string, string> = {};
+/** Called by the 'carbon-pixel-theme/icons' entry. */
+export function registerAutoIcons(data: Record<string, string>) {
+  autoIcons = { ...autoIcons, ...data };
+}
+
+/** Decodes a 16×16 hex grid (4 hex digits per row) into '#'/'.' rows. */
+export function decodeHexGrid(hex: string): string[] {
+  const rows: string[] = [];
+  for (let i = 0; i < hex.length; i += 4) {
+    rows.push(parseInt(hex.slice(i, i + 4), 16).toString(2).padStart(16, '0').replace(/1/g, '#').replace(/0/g, '.'));
+  }
+  return rows;
+}
+
+/** Rows for an icon: the hand-drawn 8×8 drawing, else the automatic 16×16 one, else undefined. */
+export function pixelIconRows(name: string): string[] | undefined {
+  if (PIXEL_ICON_DATA[name]) return PIXEL_ICON_DATA[name];
+  const hex = autoIcons[name];
+  return hex ? decodeHexGrid(hex) : undefined;
+}
+
 export interface PixelIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   /** Icon name, in Carbon's kebab-case naming (e.g. 'chevron-down'). */
   name: PixelIconName | string;
@@ -12,12 +36,12 @@ export interface PixelIconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   title?: string;
 }
 
-/** A pixel-art icon, drawn on an 8×8 grid. */
+/** A pixel-art icon: hand-drawn on an 8×8 grid, or Carbon's own drawing reduced to 16×16. */
 export const PixelIcon = forwardRef<SVGSVGElement, PixelIconProps>(function PixelIcon(
   { name, size = 16, title, ...rest },
   ref,
 ) {
-  const rows = PIXEL_ICON_DATA[name] ?? PIXEL_ICON_DATA['help'];
+  const rows = pixelIconRows(name) ?? PIXEL_ICON_DATA['help'];
   return createElement(
     'svg',
     {
@@ -39,7 +63,8 @@ export const PixelIcon = forwardRef<SVGSVGElement, PixelIconProps>(function Pixe
 });
 
 type NamedProps = Omit<PixelIconProps, 'name'>;
-const named = (name: string, display: string) => {
+/** Makes a named icon component, like those in @carbon/icons-react. */
+export const named = (name: string, display: string) => {
   const C = forwardRef<SVGSVGElement, NamedProps>((props, ref) => createElement(PixelIcon, { ...props, name, ref }));
   C.displayName = display;
   return C;

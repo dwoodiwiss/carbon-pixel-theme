@@ -17,7 +17,7 @@ const entries: Entry[] = Object.values(modules)
   .map((mod) => {
     const composed = composeStories(mod as never) as Record<string, ComponentType & { storyName?: string; tags?: string[] }>;
     const stories = Object.entries(composed)
-      .filter(([, S]) => S.tags?.includes('visual'))
+      .filter(([, S]) => S.tags?.includes('visual') || S.tags?.includes('gallery'))
       .map(([key, S]) => ({ name: key.replace(/([a-z])([A-Z])/g, '$1 $2'), Story: S }));
     const title = mod.default.title.split('/').pop()!;
     return { title, slug: title.toLowerCase().replace(/\W+/g, '-'), stories };

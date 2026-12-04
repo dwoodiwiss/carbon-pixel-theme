@@ -24,7 +24,7 @@ const base: Record<string, string[]> = {
   time: ['..####..', '.#....#.', '#..#...#', '#..#...#', '#..###.#', '#......#', '.#....#.', '..####..'],
   'warning-filled': ['...##...', '..####..', '..#..#..', '.##..##.', '.######.', '###..###', '########', '........'],
   'information-filled': ['..####..', '.##..##.', '########', '###..###', '###..###', '###..###', '.######.', '..####..'],
-  'error-filled': ['..####..', '.######.', '##.##.##', '###..###', '###..###', '##.##.##', '.######.', '..####..'],
+  'error-filled': ['..####..', '.######.', '##.#####', '###.####', '####.###', '#####.##', '.######.', '..####..'],
   'checkmark-filled': ['..####..', '.######.', '######.#', '#.###.##', '##.#.###', '###.####', '.######.', '..####..'],
   notification: ['...##...', '..####..', '.######.', '.######.', '.######.', '########', '........', '...##...'],
   user: ['..####..', '..####..', '..####..', '...##...', '.######.', '########', '########', '########'],
@@ -49,12 +49,13 @@ const flipY = (rows: string[]) => [...rows].reverse();
 
 const core: Record<string, string[]> = {
   ...base,
-  ...DATA_CHARTS_ICONS,
   'chevron-up': flipY(base['chevron-down']),
   'chevron-left': rotate(base['chevron-down']),
   'chevron-right': flipX(rotate(base['chevron-down'])),
   'arrow-left': flipX(base['arrow-right']),
   'arrow-down': flipY(base['arrow-up']),
+  // Carbon calls the UI Shell's app switcher icon 'switcher'.
+  switcher: base['app-switcher'],
 };
 
 /**
