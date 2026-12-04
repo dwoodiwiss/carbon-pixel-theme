@@ -1,7 +1,18 @@
 // Generates src/styles/_icon-data.scss from src/js/icon-data.ts so the CSS
 // that swaps Carbon's internal icons uses the same drawings as <PixelIcon>.
 // Needs Node 22.18+ (TypeScript type stripping).
-import { writeFileSync } from 'node:fs';
+import { existsSync, writeFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+// Let icon-data.ts import its icon sets with the '.js' specifiers tsc needs.
+registerHooks({
+  resolve(spec, ctx, next) {
+    if (spec.startsWith('.') && spec.endsWith('.js')) {
+      const ts = new URL(spec.replace(/\.js$/, '.ts'), ctx.parentURL);
+      if (existsSync(ts)) return next(ts.href, ctx);
+    }
+    return next(spec, ctx);
+  },
+});
 const { PIXEL_ICON_DATA } = await import('../src/js/icon-data.ts');
 const entries = Object.entries(PIXEL_ICON_DATA)
   .map(([name, rows]) => `  '${name}': (${rows.map((r) => `'${r}'`).join(', ')}),`)
