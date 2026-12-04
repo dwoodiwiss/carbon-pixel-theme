@@ -6,7 +6,7 @@
  * This file is the single source: `npm run build:icons` generates the Sass
  * copy used to swap the icons inside Carbon's own components.
  */
-import { CORE_ACTIONS } from './icon-sets/core-actions.js';
+import { HAND_DRAWN_SETS } from './icon-sets/registry.js';
 
 const base: Record<string, string[]> = {
   'chevron-down': ['........', '........', '#......#', '##....##', '.##..##.', '..####..', '...##...', '........'],
@@ -47,15 +47,34 @@ const rotate = (rows: string[]) => rows[0].split('').map((_, x) => rows.map((r) 
 const flipX = (rows: string[]) => rows.map((r) => r.split('').reverse().join(''));
 const flipY = (rows: string[]) => [...rows].reverse();
 
-export const PIXEL_ICON_DATA: Record<string, string[]> = {
+const core: Record<string, string[]> = {
   ...base,
-  ...CORE_ACTIONS,
   'chevron-up': flipY(base['chevron-down']),
   'chevron-left': rotate(base['chevron-down']),
   'chevron-right': flipX(rotate(base['chevron-down'])),
   'arrow-left': flipX(base['arrow-right']),
   'arrow-down': flipY(base['arrow-up']),
 };
+
+/**
+ * Names drawn in more than one place. The first drawing wins (core first, then
+ * the batches in registry order); `npm run build:icons` lists these.
+ */
+export const DUPLICATE_ICON_NAMES: string[] = [];
+
+function combine(sets: Record<string, string[]>[]): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const set of sets) {
+    for (const [name, rows] of Object.entries(set)) {
+      if (name in out) DUPLICATE_ICON_NAMES.push(name);
+      else out[name] = rows;
+    }
+  }
+  return out;
+}
+
+/** Every hand-drawn icon, by Carbon name. */
+export const PIXEL_ICON_DATA: Record<string, string[]> = combine([core, ...HAND_DRAWN_SETS.map((s) => s.icons)]);
 
 /** SVG path for a grid, one 1×1 square per ink cell, merged along rows. */
 export function pixelPath(rows: string[]): string {
